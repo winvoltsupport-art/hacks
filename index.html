@@ -10,32 +10,42 @@
     html, body {
       width: 100%; height: 100%;
       overflow: hidden;
+      overscroll-behavior: none;
       background: #031d14;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       color: #f8fafc;
+      touch-action: manipulation;
     }
 
+    /* Locked Fullscreen Target Site Wrapper (No inner scroll bleed) */
     #frame-wrap {
       position: fixed; inset: 0;
       width: 100%; height: 100%;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
+      overflow: hidden;
       z-index: 1;
       background: #031d14;
     }
     #site-frame {
-      width: 100%; height: 100%; min-height: 100vh;
-      border: none; display: block; background: #031d14;
+      width: 100%; height: 100%;
+      border: none; display: block;
+      background: #031d14;
     }
 
-    /* Seamless Tall Bottom Overlay to Completely Hide Password Login */
+    /* Seamless Tall Bottom Overlay + Scroll Blocker */
     #hide-login-overlay {
       position: fixed;
       left: 0; right: 0; bottom: 0;
-      height: 215px;
+      height: 225px;
       background: linear-gradient(180deg, rgba(3, 29, 20, 0) 0%, #031d14 14%, #031d14 100%);
       z-index: 5;
       pointer-events: auto;
+      touch-action: none;
+    }
+
+    /* Invisible thin shield at very top & sides to prevent unwanted page pull-scroll */
+    #scroll-shield-top {
+      position: fixed; left: 0; right: 0; top: 0; height: 12px;
+      z-index: 4; touch-action: none;
     }
 
     /* ============================================================
@@ -59,6 +69,10 @@
       0%, 100% { box-shadow: 0 0 14px rgba(249,115,22,0.45), inset 0 0 10px rgba(249,115,22,0.2); }
       50% { box-shadow: 0 0 28px rgba(249,115,22,0.85), inset 0 0 16px rgba(249,115,22,0.35); }
     }
+    @keyframes pulseRedRing {
+      0% { transform: scale(0.88); opacity: 0.8; }
+      100% { transform: scale(1.22); opacity: 0; }
+    }
     @keyframes popIn {
       0% { opacity: 0; transform: translate(-50%, -50%) scale(0.78); }
       100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
@@ -72,10 +86,7 @@
 
     /* Heavy Drag Trail Effects */
     .drag-orb {
-      position: fixed;
-      border-radius: 50%;
-      pointer-events: none;
-      z-index: 9996;
+      position: fixed; border-radius: 50%; pointer-events: none; z-index: 9996;
       transform: translate(-50%, -50%) scale(1);
       animation: orbTrail 0.68s ease-out forwards;
     }
@@ -84,13 +95,9 @@
       100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(0.12); }
     }
     .drag-ring-wave {
-      position: fixed;
-      width: 24px; height: 24px;
-      border-radius: 50%;
-      border: 2px solid #fb923c;
-      box-shadow: 0 0 14px #f97316;
-      pointer-events: none;
-      z-index: 9995;
+      position: fixed; width: 24px; height: 24px; border-radius: 50%;
+      border: 2px solid #fb923c; box-shadow: 0 0 14px #f97316;
+      pointer-events: none; z-index: 9995;
       transform: translate(-50%, -50%) scale(0.6);
       animation: ringExpand 0.55s ease-out forwards;
     }
@@ -98,120 +105,108 @@
       0% { opacity: 0.9; transform: translate(-50%, -50%) scale(0.6); }
       100% { opacity: 0; transform: translate(-50%, -50%) scale(2.8); }
     }
-    .is-dragging {
-      filter: drop-shadow(0 0 18px #f97316) brightness(1.18) !important;
-      transition: transform 0.08s ease;
-    }
+    .is-dragging { filter: drop-shadow(0 0 18px #f97316) brightness(1.18) !important; }
 
     /* ============================================================
-       FULLSCREEN RED SYS CORE STARTING BOOT ANIMATION
+       SOLID FULLSCREEN SYS CORE BOOT ANIMATION (No bleed-through)
        ============================================================ */
     #sys-boot {
       position: fixed; inset: 0; z-index: 100000;
-      background:
-        radial-gradient(circle at 50% 34%, rgba(120, 12, 18, 0.32) 0%, #050202 68%),
-        linear-gradient(rgba(239, 68, 68, 0.05) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(239, 68, 68, 0.05) 1px, transparent 1px);
-      background-size: 100% 100%, 24px 24px, 24px 24px;
+      background-color: #050202;
+      background-image:
+        radial-gradient(circle at 50% 34%, rgba(185, 28, 28, 0.28) 0%, #050202 65%),
+        linear-gradient(rgba(239, 68, 68, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(239, 68, 68, 0.06) 1px, transparent 1px);
+      background-size: 100% 100%, 22px 22px, 22px 22px;
       display: flex; flex-direction: column; justify-content: space-between;
-      padding: 20px 16px 18px;
-      transition: opacity 0.45s ease, visibility 0.45s ease;
+      padding: 22px 16px 20px;
+      transition: opacity 0.4s ease, visibility 0.4s ease;
     }
     #sys-boot.done { opacity: 0; visibility: hidden; pointer-events: none; }
 
-    .sb-top-sub { font-size: 9px; letter-spacing: 2px; color: #9ca3af; margin-bottom: 6px; }
+    .sb-top-sub { font-size: 8.5px; letter-spacing: 2.2px; color: #9ca3af; margin-bottom: 5px; }
     .sb-head {
       display: flex; align-items: center; justify-content: space-between;
-      padding-bottom: 10px; border-bottom: 1px solid rgba(239, 68, 68, 0.25);
+      padding-bottom: 10px; border-bottom: 1px solid rgba(239, 68, 68, 0.3);
     }
     .sb-title {
       font-family: 'Orbitron', sans-serif;
-      font-size: 20px; font-weight: 900; letter-spacing: 2px;
-      color: #ef4444; text-shadow: 0 0 14px rgba(239, 68, 68, 0.55);
+      font-size: 21px; font-weight: 900; letter-spacing: 2.5px;
+      color: #ef4444; text-shadow: 0 0 18px rgba(239, 68, 68, 0.75);
     }
     .sb-status-pill {
       display: inline-flex; align-items: center; gap: 6px;
-      padding: 6px 12px; border-radius: 99px;
-      border: 1px solid rgba(239, 68, 68, 0.55);
-      background: rgba(69, 10, 10, 0.45);
-      font-size: 9.5px; font-weight: 800; letter-spacing: 1px; color: #f87171;
+      padding: 5px 12px; border-radius: 99px;
+      border: 1px solid rgba(239, 68, 68, 0.7);
+      background: rgba(69, 10, 10, 0.65);
+      font-size: 9px; font-weight: 800; letter-spacing: 1px; color: #fca5a5;
     }
     .sb-status-pill i {
       width: 6px; height: 6px; border-radius: 50%;
-      background: #ef4444; box-shadow: 0 0 8px #ef4444; animation: blinkDot 0.9s infinite;
+      background: #ef4444; box-shadow: 0 0 8px #ef4444; animation: blinkDot 0.8s infinite;
     }
 
     .sb-radar-wrap {
-      position: relative; width: 244px; height: 244px;
-      margin: 8px auto 4px; display: flex; align-items: center; justify-content: center;
+      position: relative; width: 224px; height: 224px;
+      margin: 6px auto; display: flex; align-items: center; justify-content: center;
     }
-    .sb-corner {
-      position: absolute; width: 16px; height: 16px;
-      border: 2px solid rgba(248, 250, 252, 0.85);
-      box-shadow: inset 0 0 10px rgba(239, 68, 68, 0.5);
+    .sb-pulse-wave {
+      position: absolute; width: 170px; height: 170px; border-radius: 50%;
+      border: 1.5px solid rgba(239, 68, 68, 0.55);
+      animation: pulseRedRing 2s ease-out infinite;
     }
-    .sb-c-tl { top: 6px; left: 6px; border-right: none; border-bottom: none; }
-    .sb-c-tr { top: 6px; right: 6px; border-left: none; border-bottom: none; }
-    .sb-c-bl { bottom: 6px; left: 6px; border-right: none; border-top: none; }
-    .sb-c-br { bottom: 6px; right: 6px; border-left: none; border-top: none; }
-
     .sb-radar-ticks {
-      position: absolute; width: 214px; height: 214px; border-radius: 50%;
-      border: 2px dashed rgba(239, 68, 68, 0.55); animation: spinCW 22s linear infinite;
+      position: absolute; width: 204px; height: 204px; border-radius: 50%;
+      border: 2px dashed rgba(239, 68, 68, 0.65); animation: spinCW 18s linear infinite;
     }
     .sb-radar-sweep {
-      position: absolute; width: 204px; height: 204px; border-radius: 50%;
-      background: conic-gradient(from 0deg, transparent 0deg, transparent 285deg, rgba(239, 68, 68, 0.55) 360deg);
-      animation: spinCW 2.2s linear infinite;
+      position: absolute; width: 192px; height: 192px; border-radius: 50%;
+      background: conic-gradient(from 0deg, transparent 0deg, transparent 275deg, rgba(239, 68, 68, 0.65) 360deg);
+      animation: spinCW 1.9s linear infinite;
     }
-    .sb-cross-h { position: absolute; width: 210px; height: 1px; background: rgba(239, 68, 68, 0.45); }
-    .sb-cross-v { position: absolute; height: 210px; width: 1px; background: rgba(239, 68, 68, 0.45); }
-    .sb-cross-d1 { position: absolute; width: 196px; height: 1px; background: rgba(239, 68, 68, 0.25); transform: rotate(45deg); }
-    .sb-cross-d2 { position: absolute; width: 196px; height: 1px; background: rgba(239, 68, 68, 0.25); transform: rotate(-45deg); }
+    .sb-cross-h { position: absolute; width: 198px; height: 1px; background: rgba(239, 68, 68, 0.35); }
+    .sb-cross-v { position: absolute; height: 198px; width: 1px; background: rgba(239, 68, 68, 0.35); }
     .sb-ring {
       position: absolute; border-radius: 50%;
-      border: 1.5px solid rgba(255, 255, 255, 0.85);
-      box-shadow: 0 0 10px rgba(239, 68, 68, 0.35);
+      border: 1.5px solid rgba(255, 255, 255, 0.82);
+      box-shadow: 0 0 12px rgba(239, 68, 68, 0.45);
     }
-    .sb-r1 { width: 148px; height: 148px; }
-    .sb-r2 { width: 96px; height: 96px; }
-    .sb-r3 { width: 46px; height: 46px; }
-    .sb-center-dot {
-      position: relative; z-index: 3; width: 7px; height: 7px; border-radius: 50%;
-      background: #ffffff; box-shadow: 0 0 14px #ef4444, 0 0 6px #ffffff;
+    .sb-r1 { width: 142px; height: 142px; border-style: solid; }
+    .sb-r2 { width: 92px; height: 92px; border-color: rgba(248, 113, 113, 0.9); animation: spinCCW 7s linear infinite; border-top-color: transparent; }
+    .sb-core-pct {
+      position: relative; z-index: 4;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 20px; font-weight: 900; color: #fff;
+      text-shadow: 0 0 16px #ef4444;
     }
-    .sb-blip {
-      position: absolute; width: 5px; height: 5px; border-radius: 50%;
-      background: #ffffff; box-shadow: 0 0 8px #ef4444; animation: blinkDot 1.4s infinite;
-    }
-    .sb-link-txt { text-align: center; margin-bottom: 10px; }
+    .sb-link-txt { text-align: center; margin-bottom: 8px; }
     .sb-link-txt b {
       display: block; font-size: 11px; letter-spacing: 2px;
-      color: #f87171; text-shadow: 0 0 8px rgba(239,68,68,0.65);
+      color: #f87171; text-shadow: 0 0 10px rgba(239,68,68,0.75);
     }
-    .sb-link-txt span { display: block; font-size: 9px; letter-spacing: 1.4px; color: #9ca3af; margin-top: 2px; }
+    .sb-link-txt span { display: block; font-size: 8.5px; letter-spacing: 1.4px; color: #9ca3af; margin-top: 2px; }
 
     .sb-card {
-      background: rgba(14, 4, 6, 0.88);
-      border: 1px solid rgba(239, 68, 68, 0.28);
-      border-radius: 12px; padding: 12px 13px; margin-bottom: 12px;
+      background: #0d0305;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      border-radius: 12px; padding: 12px 13px; margin-bottom: 10px;
     }
     .sb-card-head {
       display: flex; justify-content: space-between; align-items: center;
-      font-size: 9.5px; letter-spacing: 1.5px; color: #f87171; margin-bottom: 10px;
+      font-size: 9px; letter-spacing: 1.5px; color: #f87171; margin-bottom: 9px;
     }
-    .sb-row { margin-bottom: 9px; }
+    .sb-row { margin-bottom: 8px; }
     .sb-row:last-child { margin-bottom: 0; }
     .sb-row-top {
       display: flex; justify-content: space-between; align-items: center;
-      font-size: 10.5px; font-weight: 700; color: #e2e8f0; margin-bottom: 4px;
+      font-size: 10px; font-weight: 700; color: #e2e8f0; margin-bottom: 4px;
     }
-    .sb-row-top b { font-size: 9.5px; letter-spacing: 0.8px; color: #64748b; }
+    .sb-row-top b { font-size: 9px; letter-spacing: 0.8px; color: #64748b; }
     .sb-row-top b.ok { color: #f87171; }
-    .sb-bar { width: 100%; height: 2.5px; background: rgba(255, 255, 255, 0.08); border-radius: 99px; overflow: hidden; }
-    .sb-bar i { display: block; height: 100%; width: 0%; background: linear-gradient(90deg, #dc2626, #ffffff); transition: width 0.45s ease; }
+    .sb-bar { width: 100%; height: 3px; background: rgba(255, 255, 255, 0.08); border-radius: 99px; overflow: hidden; }
+    .sb-bar i { display: block; height: 100%; width: 0%; background: linear-gradient(90deg, #dc2626, #fff); transition: width 0.4s ease; }
 
-    .sb-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; text-align: center; margin-bottom: 12px; }
+    .sb-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; text-align: center; margin-bottom: 10px; }
     .sb-step-circle {
       width: 34px; height: 34px; border-radius: 50%; margin: 0 auto 4px;
       border: 1.5px solid rgba(239, 68, 68, 0.35);
@@ -220,12 +215,12 @@
     }
     .sb-step.active .sb-step-circle {
       border-color: #ef4444; color: #f87171;
-      background: rgba(153, 27, 27, 0.32); box-shadow: 0 0 12px rgba(239, 68, 68, 0.55);
+      background: rgba(153, 27, 27, 0.35); box-shadow: 0 0 12px rgba(239, 68, 68, 0.6);
     }
     .sb-step span { font-size: 8px; letter-spacing: 1px; color: #64748b; }
     .sb-step.active span { color: #f87171; }
     .sb-diag-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; text-align: center; }
-    .sb-diag-item span { display: block; font-size: 8px; color: #9ca3af; margin-bottom: 4px; }
+    .sb-diag-item span { display: block; font-size: 7.5px; color: #9ca3af; margin-bottom: 4px; }
 
     /* ============================================================
        TOP LIVE WIN TOAST
@@ -259,7 +254,7 @@
     .toast-time { font-size: 9px; color: #94a3b8; align-self: flex-start; margin-top: 2px; }
 
     /* ============================================================
-       FULLSCREEN RED AUTH REQUIRED ALERT (Triggers ONLY on LOGIN)
+       FULLSCREEN RED AUTH REQUIRED ALERT
        ============================================================ */
     #auth-screen {
       display: none; position: fixed; inset: 0; z-index: 99999;
@@ -369,7 +364,7 @@
 </head>
 <body>
 
-  <!-- FULLSCREEN RED SYS CORE STARTING BOOT ANIMATION -->
+  <!-- SOLID FULLSCREEN SYS CORE BOOT ANIMATION -->
   <div id="sys-boot">
     <div>
       <div class="sb-top-sub">SECURE ACCESS / CLEARANCE PROTOCOL</div>
@@ -381,22 +376,14 @@
 
     <div>
       <div class="sb-radar-wrap">
-        <div class="sb-corner sb-c-tl"></div>
-        <div class="sb-corner sb-c-tr"></div>
-        <div class="sb-corner sb-c-bl"></div>
-        <div class="sb-corner sb-c-br"></div>
+        <div class="sb-pulse-wave"></div>
         <div class="sb-radar-ticks"></div>
         <div class="sb-radar-sweep"></div>
         <div class="sb-cross-h"></div>
         <div class="sb-cross-v"></div>
-        <div class="sb-cross-d1"></div>
-        <div class="sb-cross-d2"></div>
         <div class="sb-ring sb-r1"></div>
         <div class="sb-ring sb-r2"></div>
-        <div class="sb-ring sb-r3"></div>
-        <div class="sb-blip" style="top:58px; right:82px;"></div>
-        <div class="sb-blip" style="bottom:68px; left:74px; animation-delay:0.6s;"></div>
-        <div class="sb-center-dot"></div>
+        <div class="sb-core-pct" id="sb-pct">0%</div>
       </div>
       <div class="sb-link-txt">
         <b id="sb-link-state">ESTABLISHING UPLINK</b>
@@ -452,9 +439,10 @@
     </div>
   </div>
 
-  <!-- Target Site -->
+  <!-- Locked Target Site (scrolling="no" prevents revealing Password Login) -->
+  <div id="scroll-shield-top"></div>
   <div id="frame-wrap">
-    <iframe id="site-frame" scrolling="yes" allowfullscreen></iframe>
+    <iframe id="site-frame" scrolling="no" allowfullscreen></iframe>
   </div>
 
   <!-- Seamless Tall Dark-Green Overlay Covering Password Login -->
@@ -473,7 +461,7 @@
     <div class="toast-time">now</div>
   </div>
 
-  <!-- Red Auth Required Alert (Triggers ONLY on LOGIN button) -->
+  <!-- Red Auth Required Alert -->
   <div id="auth-screen">
     <div class="auth-card">
       <div class="auth-icon">⚠</div>
@@ -483,12 +471,12 @@
     </div>
   </div>
 
-  <!-- Floating App Logo (VISIBLE by default, panel HIDDEN by default) -->
+  <!-- Floating App Logo -->
   <button id="alpha-net-btn" title="Hold to drag, Tap to open">
     <img id="btn-logo-img" alt="Logo" />
   </button>
 
-  <!-- Compact AI Admin Panel (HIDDEN by default) -->
+  <!-- Compact AI Admin Panel -->
   <div id="ai-panel">
     <div class="ai-inner">
       <div class="ai-head" id="ai-drag-handle">
@@ -555,12 +543,20 @@
       document.getElementById("site-frame").src = TARGET_SITE;
       document.getElementById("btn-logo-img").src = LOGO_URL;
 
-      // 1. SYS CORE STARTING BOOT ANIMATION
+      // 1. SOLID SYS CORE STARTING BOOT ANIMATION
       const sysBoot = document.getElementById("sys-boot");
       const sbCount = document.getElementById("sb-count");
       const sbStatusTxt = document.getElementById("sb-status-txt");
       const sbLinkState = document.getElementById("sb-link-state");
       const sbAvg = document.getElementById("sb-avg");
+      const sbPct = document.getElementById("sb-pct");
+
+      let bootPct = 0;
+      const pctTimer = setInterval(() => {
+        bootPct = Math.min(100, bootPct + 4);
+        sbPct.textContent = bootPct + "%";
+        if (bootPct >= 100) clearInterval(pctTimer);
+      }, 105);
 
       const diagTimer = setInterval(() => {
         let sum = 0;
@@ -589,13 +585,13 @@
           setTimeout(() => {
             clearInterval(diagTimer);
             sysBoot.classList.add("done");
-          }, 750);
+          }, 700);
         }
       }
-      setTimeout(advanceManifest, 600);
-      setTimeout(advanceManifest, 1250);
-      setTimeout(advanceManifest, 1900);
-      setTimeout(advanceManifest, 2550);
+      setTimeout(advanceManifest, 550);
+      setTimeout(advanceManifest, 1200);
+      setTimeout(advanceManifest, 1850);
+      setTimeout(advanceManifest, 2500);
 
       // 2. LIVE WIN TOAST
       const toast = document.getElementById("live-toast");
@@ -619,7 +615,7 @@
         void toast.offsetWidth;
         toast.classList.add("show");
       }
-      setTimeout(showNextToast, 4200);
+      setTimeout(showNextToast, 4000);
       setInterval(showNextToast, 7000);
 
       // 3. HEAVY DRAG TRAIL SPAWNER
