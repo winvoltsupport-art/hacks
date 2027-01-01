@@ -37,64 +37,21 @@
       touch-action: auto;
     }
 
-    /* Website ke Password Login button ko poori tarah chhupane wala solid shield */
-    #login-blocker {
-      position: fixed;
-      left: 3%;
-      right: 3%;
-      bottom: 18.5%;
-      height: 60px;
-      z-index: 50;
-      border-radius: 99px;
-      background: #03120b;
-      border: 1.5px dashed rgba(239, 68, 68, 0.95);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #fca5a5;
-      font-family: 'Orbitron', sans-serif;
-      font-size: 11px;
-      font-weight: 900;
-      letter-spacing: 1px;
-      cursor: not-allowed;
-      user-select: none;
-    }
-    #block-toast {
-      position: fixed;
-      left: 50%;
-      bottom: 28%;
-      transform: translateX(-50%);
-      z-index: 10001;
-      background: rgba(127, 29, 29, 0.96);
-      border: 1.5px solid #ef4444;
-      color: #fef2f2;
-      padding: 8px 16px;
-      border-radius: 99px;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.6px;
-      box-shadow: 0 0 18px rgba(239, 68, 68, 0.6);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s ease;
-      white-space: nowrap;
-    }
-    #block-toast.show { opacity: 1; }
-
     /* ============================================================
        KEYFRAME ANIMATIONS
        ============================================================ */
     @keyframes spinCW { to { transform: rotate(360deg); } }
     @keyframes spinCCW { to { transform: rotate(-360deg); } }
-    @keyframes pulseGlow { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.78; transform: scale(0.95); } }
+    @keyframes pulseGlow { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.85; transform: scale(0.96); } }
     @keyframes scanMove { 0% { top: -25%; opacity: 0; } 20% { opacity: 0.7; } 80% { opacity: 0.7; } 100% { top: 120%; opacity: 0; } }
     @keyframes ledBlink { 0%, 100% { opacity: 0.15; } 50% { opacity: 1; box-shadow: 0 0 6px currentColor; } }
     @keyframes shimmerText { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
     @keyframes floatParticle { 0%, 100% { transform: translateY(0) scale(1); opacity: 0.4; } 50% { transform: translateY(-10px) scale(1.3); opacity: 1; } }
-    @keyframes borderPulse { 0%, 100% { box-shadow: 0 14px 36px rgba(0,0,0,0.9), 0 0 16px rgba(56,189,248,0.28), inset 0 0 10px rgba(251,191,36,0.2); } 50% { box-shadow: 0 14px 36px rgba(0,0,0,0.9), 0 0 28px rgba(251,191,36,0.45), inset 0 0 14px rgba(56,189,248,0.35); } }
+    @keyframes borderPulse { 0%, 100% { box-shadow: 0 16px 40px rgba(0,0,0,0.92), 0 0 18px rgba(56,189,248,0.32), inset 0 0 12px rgba(251,191,36,0.22); } 50% { box-shadow: 0 16px 40px rgba(0,0,0,0.92), 0 0 32px rgba(251,191,36,0.48), inset 0 0 16px rgba(56,189,248,0.38); } }
     @keyframes execSweep { 0% { left: -60%; } 100% { left: 130%; } }
-    @keyframes gaugePulse { 0%, 100% { filter: drop-shadow(0 0 3px #fbbf24); } 50% { filter: drop-shadow(0 0 9px #fbbf24); } }
+    @keyframes gaugePulse { 0%, 100% { filter: drop-shadow(0 0 3px #fbbf24); } 50% { filter: drop-shadow(0 0 10px #fbbf24); } }
     @keyframes radarSweep { to { transform: rotate(360deg); } }
+    @keyframes shakeErr { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
 
     /* Drag Bubble Trail */
     .drag-bubble {
@@ -166,63 +123,68 @@
     .st-chip.active { border-color: #f5b942; color: #f5b942; background: rgba(245, 185, 66, 0.14); }
 
     /* ============================================================
-       DRAGGABLE FLOATING LOGO BUTTON
+       DRAGGABLE FLOATING APP LOGO (BADI APP-ICON SIZE: 60x60)
        ============================================================ */
     #alpha-net-btn {
-      position: fixed; right: 14px; bottom: 22px; z-index: 9998;
-      width: 46px; height: 46px; border-radius: 50%;
-      background: #080b10; border: 2px solid #f5b942;
-      box-shadow: 0 0 16px rgba(56, 189, 248, 0.6), 0 0 12px rgba(245, 185, 66, 0.5);
-      cursor: grab; overflow: hidden; padding: 0;
+      position: fixed; right: 16px; bottom: 26px; z-index: 9998;
+      width: 60px; height: 60px; border-radius: 18px;
+      background: linear-gradient(145deg, #0b1220, #05070a);
+      border: 2.5px solid #f5b942;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.75), 0 0 22px rgba(56, 189, 248, 0.55), 0 0 14px rgba(245, 185, 66, 0.55);
+      cursor: grab; overflow: hidden; padding: 2px;
       display: flex; align-items: center; justify-content: center;
       touch-action: none; user-select: none;
-      animation: pulseGlow 2.2s infinite;
+      animation: pulseGlow 2.4s infinite;
     }
-    #alpha-net-btn img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+    #alpha-net-btn img {
+      width: 100%; height: 100%; object-fit: cover;
+      border-radius: 14px; pointer-events: none;
+    }
     #alpha-net-btn:active { cursor: grabbing; transform: scale(0.92); }
     #alpha-net-btn.hide-icon { display: none !important; }
 
     /* =====================================================================
-     *  POPUP DESIGN CSS START (SUPER COMPACT QUANTUM CORE)
+     *  POPUP DESIGN CSS START (POLISHED QUANTUM CORE)
      * ===================================================================== */
     #qc-panel {
       position: fixed; left: 50%; top: 50%;
       transform: translate(-50%, -50%);
       z-index: 9999;
-      width: 232px;
+      width: 242px;
       max-width: calc(100vw - 20px);
       padding: 5px;
-      border-radius: 15px;
-      background: linear-gradient(145deg, #e2e8f0 0%, #525d6b 22%, #181e26 50%, #8c96a4 78%, #262d36 100%);
+      border-radius: 17px;
+      background: linear-gradient(145deg, #f1f5f9 0%, #475569 22%, #0f172a 50%, #94a3b8 78%, #1e293b 100%);
       animation: borderPulse 3s ease-in-out infinite;
       display: none; user-select: none;
     }
     #qc-panel.show { display: block; }
 
     .qc-tab-t, .qc-tab-b, .qc-tab-l, .qc-tab-r {
-      position: absolute; background: linear-gradient(180deg, #cbd5e1, #334155);
-      border: 1px solid rgba(255,255,255,0.6); border-radius: 99px;
-      box-shadow: 0 0 6px rgba(0,0,0,0.6);
+      position: absolute; background: linear-gradient(180deg, #e2e8f0, #334155);
+      border: 1px solid rgba(255,255,255,0.65); border-radius: 99px;
+      box-shadow: 0 0 8px rgba(0,0,0,0.65);
     }
-    .qc-tab-t { top: -3px; left: 50%; transform: translateX(-50%); width: 46px; height: 4.5px; }
-    .qc-tab-b { bottom: -3px; left: 50%; transform: translateX(-50%); width: 46px; height: 4.5px; }
-    .qc-tab-l { left: -3px; top: 50%; transform: translateY(-50%); width: 4.5px; height: 42px; }
-    .qc-tab-r { right: -3px; top: 50%; transform: translateY(-50%); width: 4.5px; height: 42px; }
+    .qc-tab-t { top: -3px; left: 50%; transform: translateX(-50%); width: 48px; height: 4.5px; }
+    .qc-tab-b { bottom: -3px; left: 50%; transform: translateX(-50%); width: 48px; height: 4.5px; }
+    .qc-tab-l { left: -3px; top: 50%; transform: translateY(-50%); width: 4.5px; height: 44px; }
+    .qc-tab-r { right: -3px; top: 50%; transform: translateY(-50%); width: 4.5px; height: 44px; }
 
     .qc-inner {
       position: relative; overflow: hidden;
-      border-radius: 10px;
+      border-radius: 12px;
       background:
-        radial-gradient(circle at 50% 42%, rgba(19, 39, 58, 0.96) 0%, #070b10 74%),
+        radial-gradient(circle at 50% 42%, rgba(20, 44, 66, 0.96) 0%, #06090e 76%),
         radial-gradient(rgba(148, 163, 184, 0.25) 1px, transparent 1px);
       background-size: 100% 100%, 13px 13px;
-      border: 1px solid rgba(255,255,255,0.16);
-      padding: 8px 8px 7px;
+      border: 1px solid rgba(255,255,255,0.18);
+      padding: 9px 9px 8px;
+      backdrop-filter: blur(8px);
     }
 
     .qc-scanline {
       position: absolute; left: 0; right: 0; height: 22px; pointer-events: none; z-index: 1;
-      background: linear-gradient(180deg, transparent, rgba(56, 189, 248, 0.22), transparent);
+      background: linear-gradient(180deg, transparent, rgba(56, 189, 248, 0.24), transparent);
       animation: scanMove 2.6s linear infinite;
     }
     .qc-scanline-2 {
@@ -258,7 +220,7 @@
     .qc-handle-pill {
       display: inline-flex; align-items: center; gap: 3px;
       padding: 2.5px 7px; border-radius: 99px;
-      background: rgba(8, 22, 34, 0.92);
+      background: rgba(8, 22, 34, 0.94);
       border: 1px solid #38bdf8;
       box-shadow: 0 0 10px rgba(56, 189, 248, 0.45);
     }
@@ -284,10 +246,10 @@
     .qc-mini-bars i:nth-child(2) { width: 12px; animation-delay: 0.25s; }
     .qc-mini-bars i:nth-child(3) { width: 7px; animation-delay: 0.5s; }
 
-    /* Gate Screens (Register First / Add Fund 300) */
+    /* Gate Screens (Register First / Add Fund 300 / Custom Login Access Denied) */
     .qc-gate {
       position: relative; z-index: 3;
-      text-align: center; padding: 14px 6px 8px;
+      text-align: center; padding: 12px 5px 6px;
     }
     .qc-gate-badge {
       display: inline-block; padding: 3px 10px; border-radius: 99px;
@@ -304,8 +266,27 @@
     }
     .qc-gate-desc {
       font-size: 8.5px; line-height: 1.45; color: #cbd5e1;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
+    .qc-login-link {
+      display: block; margin-top: 8px;
+      font-size: 8px; font-weight: 700; color: #38bdf8;
+      text-decoration: underline; cursor: pointer; background: none; border: none; width: 100%;
+    }
+    .qc-input {
+      width: 100%; height: 30px; border-radius: 7px; margin-bottom: 7px;
+      padding: 0 9px; font-size: 9.5px; font-family: inherit;
+      background: rgba(4, 12, 20, 0.92); color: #f8fafc;
+      border: 1px solid rgba(56, 189, 248, 0.45); outline: none;
+    }
+    .qc-input:focus { border-color: #fbbf24; }
+    .qc-denied-box {
+      display: none; margin-bottom: 8px; padding: 6px 8px; border-radius: 7px;
+      background: rgba(153, 27, 27, 0.9); border: 1px solid #f87171;
+      color: #fef2f2; font-size: 8px; font-weight: 800; line-height: 1.35;
+      animation: shakeErr 0.3s ease;
+    }
+    .qc-denied-box.show { display: block; }
     .qc-hidden { display: none !important; }
 
     /* Main Panel Stage */
@@ -421,12 +402,12 @@
     }
     .qc-btn-exec {
       position: relative; overflow: hidden;
-      flex: 1; height: 26px; border-radius: 7px;
+      flex: 1; height: 28px; border-radius: 7px;
       background: linear-gradient(180deg, #fde047 0%, #f59e0b 65%, #b45309 100%);
       border: 1px solid #fef08a;
       color: #1c1203; font-family: 'Orbitron', sans-serif;
       font-size: 7.5px; font-weight: 900; letter-spacing: 0.5px;
-      cursor: pointer; box-shadow: 0 0 10px rgba(245, 158, 11, 0.55);
+      cursor: pointer; box-shadow: 0 0 12px rgba(245, 158, 11, 0.55);
     }
     .qc-btn-exec::after {
       content: ""; position: absolute; top: 0; left: -60%; width: 40%; height: 100%;
@@ -442,14 +423,11 @@
     }
     .qc-btn-exec:disabled::after { display: none; }
     .qc-btn-hide {
-      height: 26px; padding: 0 7px; border-radius: 7px; flex-shrink: 0;
+      height: 28px; padding: 0 7px; border-radius: 7px; flex-shrink: 0;
       background: linear-gradient(180deg, #1e293b, #0f172a);
       border: 1px solid rgba(148, 163, 184, 0.4);
       color: #e2e8f0; font-size: 7.5px; font-weight: 800; cursor: pointer;
     }
-    /* =====================================================================
-     *  POPUP DESIGN CSS END
-     * ===================================================================== */
   </style>
 </head>
 <body>
@@ -458,10 +436,6 @@
   <div id="frame-wrap">
     <iframe id="site-frame" scrolling="yes" allowfullscreen></iframe>
   </div>
-
-  <!-- Solid Password Login Button Blocker Overlay -->
-  <div id="login-blocker">🚫 THIS BUTTON IS BLOCKED</div>
-  <div id="block-toast">🚫 Login blocked! Pehle Register karein.</div>
 
   <!-- FULLSCREEN STARTUP BOOT ANIMATION -->
   <div id="boot-overlay">
@@ -495,7 +469,7 @@
     </div>
   </div>
 
-  <!-- Floating Draggable Icon -->
+  <!-- Floating Draggable App Logo (60x60) -->
   <button id="alpha-net-btn" title="Hold to drag, Tap to open">
     <img id="btn-logo-img" alt="Logo" />
   </button>
@@ -528,8 +502,19 @@
       <div id="qc-step-register" class="qc-gate">
         <div class="qc-gate-badge">🔒 STEP 1 OF 2</div>
         <div class="qc-gate-title">REGISTER FIRST</div>
-        <p class="qc-gate-desc">Pehle apni nayi ID register karein. Old Login button block hai.</p>
+        <p class="qc-gate-desc">Pehle apni nayi ID register karein tabhi signal unlock hoga.</p>
         <button class="qc-btn-exec" id="qc-btn-reg-done" style="width:100%;">I HAVE REGISTERED »</button>
+        <button class="qc-login-link" id="qc-open-login">Already have an account? Login</button>
+      </div>
+
+      <!-- CUSTOM LOGIN (Phone OK, Password -> ACCESS DENIED) -->
+      <div id="qc-step-login" class="qc-gate qc-hidden">
+        <div class="qc-gate-badge">🛡️ SECURE LOGIN</div>
+        <div class="qc-gate-title">ACCOUNT LOGIN</div>
+        <input type="tel" class="qc-input" id="qc-login-phone" placeholder="+91 Enter phone number" />
+        <input type="password" class="qc-input" id="qc-login-pass" placeholder="Enter password" />
+        <div class="qc-denied-box" id="qc-denied-box">🚫 ACCESS DENIED!<br>Old login blocked. Please register first.</div>
+        <button class="qc-btn-exec" id="qc-btn-back-reg" style="width:100%;">« GO TO REGISTER</button>
       </div>
 
       <!-- STEP 2: ADD FUND ₹300 -->
@@ -604,18 +589,6 @@
       document.getElementById("boot-title").textContent = BOOT_TITLE;
       document.getElementById("qc-handle-text").textContent = TOOL_NAME;
 
-      // LOGIN BUTTON BLOCKER TOAST
-      const loginBlocker = document.getElementById("login-blocker");
-      const blockToast = document.getElementById("block-toast");
-      let toastTimer;
-      loginBlocker.addEventListener("click", (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        blockToast.classList.add("show");
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => blockToast.classList.remove("show"), 1800);
-      });
-
       // 1. STARTUP BOOT ANIMATION
       const bootOverlay = document.getElementById("boot-overlay");
       const bootLog = document.getElementById("boot-log");
@@ -653,15 +626,19 @@
         }
       }, 110);
 
-      // 2. STEP GATE STATE (register -> fund -> live)
+      // 2. STEP GATE STATE (register -> login/fund -> live)
       const stepReg = document.getElementById("qc-step-register");
+      const stepLogin = document.getElementById("qc-step-login");
       const stepFund = document.getElementById("qc-step-fund");
       const stepLive = document.getElementById("qc-step-live");
       const gateFooter = document.getElementById("qc-gate-footer");
+      const loginPass = document.getElementById("qc-login-pass");
+      const deniedBox = document.getElementById("qc-denied-box");
 
       let currentStep = localStorage.getItem("qc_gate_step") || "register";
       function renderStep() {
         stepReg.classList.toggle("qc-hidden", currentStep !== "register");
+        stepLogin.classList.toggle("qc-hidden", currentStep !== "login");
         stepFund.classList.toggle("qc-hidden", currentStep !== "fund");
         stepLive.classList.toggle("qc-hidden", currentStep !== "live");
         gateFooter.classList.toggle("qc-hidden", currentStep === "live");
@@ -672,6 +649,22 @@
         currentStep = "fund";
         localStorage.setItem("qc_gate_step", currentStep);
         renderStep();
+      });
+      document.getElementById("qc-open-login").addEventListener("click", () => {
+        deniedBox.classList.remove("show");
+        loginPass.value = "";
+        currentStep = "login";
+        renderStep();
+      });
+      document.getElementById("qc-btn-back-reg").addEventListener("click", () => {
+        currentStep = "register";
+        renderStep();
+      });
+      loginPass.addEventListener("input", () => {
+        if (loginPass.value.length > 0) {
+          loginPass.value = "";
+          deniedBox.classList.add("show");
+        }
       });
       document.getElementById("qc-btn-fund-done").addEventListener("click", () => {
         currentStep = "live";
