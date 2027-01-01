@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>AI Admin Panel — 6E.CLUB</title>
+  <title>SYS CORE — AI Admin Panel</title>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;900&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
       width: 100%; height: 100%;
       overflow: hidden;
-      background: #050403;
-      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #050202;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       color: #f8fafc;
     }
 
@@ -28,11 +28,22 @@
       border: none; display: block; background: #050403;
     }
 
+    /* Bottom Overlay to Hide Login Button */
+    #hide-login-overlay {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      height: 118px;
+      background: #071d14;
+      z-index: 5;
+      pointer-events: auto;
+    }
+
     /* ============================================================
        ANIMATIONS
        ============================================================ */
     @keyframes spinCW { to { transform: rotate(360deg); } }
     @keyframes spinCCW { to { transform: rotate(-360deg); } }
+    @keyframes blinkDot { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
     @keyframes scanLine {
       0% { top: -8%; opacity: 0; }
       20% { opacity: 0.85; }
@@ -58,10 +69,183 @@
       88% { opacity: 1; transform: translate(-50%, 0) scale(1); }
       100% { opacity: 0; transform: translate(-50%, -18px) scale(0.95); }
     }
-    @keyframes blinkDot {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.25; }
+
+    /* ============================================================
+       FULLSCREEN RED SYS CORE STARTING BOOT ANIMATION
+       ============================================================ */
+    #sys-boot {
+      position: fixed; inset: 0; z-index: 100000;
+      background:
+        radial-gradient(circle at 50% 34%, rgba(120, 12, 18, 0.32) 0%, #050202 68%),
+        linear-gradient(rgba(239, 68, 68, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(239, 68, 68, 0.05) 1px, transparent 1px);
+      background-size: 100% 100%, 24px 24px, 24px 24px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: 20px 16px 18px;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
     }
+    #sys-boot.done { opacity: 0; visibility: hidden; pointer-events: none; }
+
+    .sb-top-sub {
+      font-size: 9px; letter-spacing: 2px; color: #9ca3af;
+      margin-bottom: 6px;
+    }
+    .sb-head {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(239, 68, 68, 0.25);
+    }
+    .sb-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 20px; font-weight: 900; letter-spacing: 2px;
+      color: #ef4444;
+      text-shadow: 0 0 14px rgba(239, 68, 68, 0.55);
+    }
+    .sb-status-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 12px; border-radius: 99px;
+      border: 1px solid rgba(239, 68, 68, 0.55);
+      background: rgba(69, 10, 10, 0.45);
+      font-size: 9.5px; font-weight: 800; letter-spacing: 1px;
+      color: #f87171;
+    }
+    .sb-status-pill i {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: #ef4444; box-shadow: 0 0 8px #ef4444;
+      animation: blinkDot 0.9s infinite;
+    }
+
+    /* Radar Stage */
+    .sb-radar-wrap {
+      position: relative;
+      width: 244px; height: 244px;
+      margin: 8px auto 4px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .sb-corner {
+      position: absolute; width: 16px; height: 16px;
+      border: 2px solid rgba(248, 250, 252, 0.85);
+      box-shadow: inset 0 0 10px rgba(239, 68, 68, 0.5);
+    }
+    .sb-c-tl { top: 6px; left: 6px; border-right: none; border-bottom: none; }
+    .sb-c-tr { top: 6px; right: 6px; border-left: none; border-bottom: none; }
+    .sb-c-bl { bottom: 6px; left: 6px; border-right: none; border-top: none; }
+    .sb-c-br { bottom: 6px; right: 6px; border-left: none; border-top: none; }
+
+    .sb-radar-ticks {
+      position: absolute; width: 214px; height: 214px; border-radius: 50%;
+      border: 2px dashed rgba(239, 68, 68, 0.55);
+      animation: spinCW 22s linear infinite;
+    }
+    .sb-radar-sweep {
+      position: absolute; width: 204px; height: 204px; border-radius: 50%;
+      background: conic-gradient(from 0deg, transparent 0deg, transparent 285deg, rgba(239, 68, 68, 0.55) 360deg);
+      animation: spinCW 2.2s linear infinite;
+    }
+    .sb-cross-h {
+      position: absolute; width: 210px; height: 1px;
+      background: rgba(239, 68, 68, 0.45);
+    }
+    .sb-cross-v {
+      position: absolute; height: 210px; width: 1px;
+      background: rgba(239, 68, 68, 0.45);
+    }
+    .sb-cross-d1 {
+      position: absolute; width: 196px; height: 1px;
+      background: rgba(239, 68, 68, 0.25); transform: rotate(45deg);
+    }
+    .sb-cross-d2 {
+      position: absolute; width: 196px; height: 1px;
+      background: rgba(239, 68, 68, 0.25); transform: rotate(-45deg);
+    }
+    .sb-ring {
+      position: absolute; border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 0 10px rgba(239, 68, 68, 0.35);
+    }
+    .sb-r1 { width: 148px; height: 148px; }
+    .sb-r2 { width: 96px; height: 96px; }
+    .sb-r3 { width: 46px; height: 46px; }
+    .sb-center-dot {
+      position: relative; z-index: 3;
+      width: 7px; height: 7px; border-radius: 50%;
+      background: #ffffff; box-shadow: 0 0 14px #ef4444, 0 0 6px #ffffff;
+    }
+    .sb-blip {
+      position: absolute; width: 5px; height: 5px; border-radius: 50%;
+      background: #ffffff; box-shadow: 0 0 8px #ef4444;
+      animation: blinkDot 1.4s infinite;
+    }
+    .sb-link-txt {
+      text-align: center; margin-bottom: 10px;
+    }
+    .sb-link-txt b {
+      display: block; font-size: 11px; letter-spacing: 2px;
+      color: #f87171; text-shadow: 0 0 8px rgba(239,68,68,0.65);
+    }
+    .sb-link-txt span {
+      display: block; font-size: 9px; letter-spacing: 1.4px; color: #9ca3af; margin-top: 2px;
+    }
+
+    /* Manifest Card */
+    .sb-card {
+      background: rgba(14, 4, 6, 0.88);
+      border: 1px solid rgba(239, 68, 68, 0.28);
+      border-radius: 12px;
+      padding: 12px 13px;
+      margin-bottom: 12px;
+    }
+    .sb-card-head {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 9.5px; letter-spacing: 1.5px; color: #f87171;
+      margin-bottom: 10px;
+    }
+    .sb-row { margin-bottom: 9px; }
+    .sb-row:last-child { margin-bottom: 0; }
+    .sb-row-top {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 10.5px; font-weight: 700; color: #e2e8f0;
+      margin-bottom: 4px;
+    }
+    .sb-row-top b { font-size: 9.5px; letter-spacing: 0.8px; color: #64748b; }
+    .sb-row-top b.ok { color: #f87171; }
+    .sb-bar {
+      width: 100%; height: 2.5px; background: rgba(255, 255, 255, 0.08);
+      border-radius: 99px; overflow: hidden;
+    }
+    .sb-bar i {
+      display: block; height: 100%; width: 0%;
+      background: linear-gradient(90deg, #dc2626, #ffffff);
+      transition: width 0.45s ease;
+    }
+
+    /* Step Circles */
+    .sb-steps {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+      text-align: center; margin-bottom: 12px;
+    }
+    .sb-step-circle {
+      width: 34px; height: 34px; border-radius: 50%; margin: 0 auto 4px;
+      border: 1.5px solid rgba(239, 68, 68, 0.35);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 9.5px; font-weight: 800; color: #64748b;
+      transition: all 0.3s ease;
+    }
+    .sb-step.active .sb-step-circle {
+      border-color: #ef4444; color: #f87171;
+      background: rgba(153, 27, 27, 0.32);
+      box-shadow: 0 0 12px rgba(239, 68, 68, 0.55);
+    }
+    .sb-step span { font-size: 8px; letter-spacing: 1px; color: #64748b; }
+    .sb-step.active span { color: #f87171; }
+
+    /* Diagnostics Bar */
+    .sb-diag-grid {
+      display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px;
+      text-align: center;
+    }
+    .sb-diag-item span { display: block; font-size: 8px; color: #9ca3af; margin-bottom: 4px; }
+    .sb-diag-item .sb-bar { height: 2.5px; }
 
     /* ============================================================
        TOP LIVE WIN TOAST
@@ -133,7 +317,6 @@
       padding: 22px 18px 18px;
       text-align: center;
       box-shadow: 0 0 38px rgba(239, 68, 68, 0.35), 0 20px 50px rgba(0,0,0,0.95);
-      animation: popIn 0.28s ease;
     }
     .auth-icon {
       width: 50px; height: 50px; margin: 0 auto 12px;
@@ -147,8 +330,7 @@
     .auth-title {
       font-family: 'Orbitron', sans-serif;
       font-size: 16px; font-weight: 900; letter-spacing: 1.2px;
-      color: #ef4444;
-      text-shadow: 0 0 12px rgba(239, 68, 68, 0.7);
+      color: #ef4444; text-shadow: 0 0 12px rgba(239, 68, 68, 0.7);
       margin-bottom: 8px;
     }
     .auth-desc { font-size: 11.5px; line-height: 1.45; color: #e2e8f0; margin-bottom: 16px; }
@@ -199,7 +381,6 @@
       display: block;
       animation: popIn 0.25s ease, pulseOrange 2.6s ease-in-out infinite;
     }
-
     .ai-inner {
       border-radius: 14px;
       background:
@@ -211,35 +392,26 @@
       position: relative;
       overflow: hidden;
     }
-
-    /* Header */
     .ai-head {
       display: flex; align-items: center; justify-content: space-between;
-      cursor: grab; touch-action: none;
-      margin-bottom: 6px;
+      cursor: grab; touch-action: none; margin-bottom: 6px;
     }
-    .ai-head:active { cursor: grabbing; }
     .ai-title {
       font-family: 'Orbitron', sans-serif;
       font-size: 8.5px; font-weight: 900; letter-spacing: 0.5px;
-      color: #fdba74;
-      text-shadow: 0 0 8px rgba(249,115,22,0.7);
+      color: #fdba74; text-shadow: 0 0 8px rgba(249,115,22,0.7);
     }
     .ai-active-pill {
       display: inline-flex; align-items: center; gap: 3px;
       padding: 2px 6px; border-radius: 99px;
-      border: 1px solid #f97316;
-      background: rgba(124, 45, 18, 0.5);
+      border: 1px solid #f97316; background: rgba(124, 45, 18, 0.5);
       font-family: 'Orbitron', sans-serif;
       font-size: 6.5px; font-weight: 800; color: #fed7aa;
     }
     .ai-active-pill i {
       width: 4px; height: 4px; border-radius: 50%;
-      background: #fb923c; box-shadow: 0 0 6px #fb923c;
-      animation: blinkDot 0.9s infinite;
+      background: #fb923c; box-shadow: 0 0 6px #fb923c; animation: blinkDot 0.9s infinite;
     }
-
-    /* Brand Bar */
     .ai-brand-bar {
       display: flex; align-items: center; justify-content: center;
       padding: 4px 8px; border-radius: 8px;
@@ -250,26 +422,21 @@
     .ai-brand-text {
       font-family: 'Orbitron', sans-serif;
       font-size: 10.5px; font-weight: 900; letter-spacing: 1px;
-      color: #fbbf24;
-      text-shadow: 0 0 9px rgba(249,115,22,0.7);
+      color: #fbbf24; text-shadow: 0 0 9px rgba(249,115,22,0.7);
     }
-
-    /* Center Stage with Multi-Ring + Laser Scan + Sparks */
     .ai-stage {
       position: relative; height: 124px;
       border-radius: 10px;
       border: 1px solid rgba(249,115,22,0.3);
       background: radial-gradient(circle at center, rgba(249,115,22,0.2) 0%, rgba(5,3,2,0.9) 78%);
       display: flex; align-items: center; justify-content: center;
-      margin-bottom: 8px;
-      overflow: hidden;
+      margin-bottom: 8px; overflow: hidden;
     }
     .ai-scanline {
       position: absolute; left: 0; right: 0; height: 2px;
       background: linear-gradient(90deg, transparent, #fb923c, #fff, #fb923c, transparent);
       box-shadow: 0 0 10px #f97316;
-      animation: scanLine 2.4s linear infinite;
-      pointer-events: none;
+      animation: scanLine 2.4s linear infinite; pointer-events: none;
     }
     .spark {
       position: absolute; bottom: 8px; width: 3px; height: 3px; border-radius: 50%;
@@ -278,73 +445,56 @@
     }
     .ai-ring-outer {
       position: absolute; width: 102px; height: 102px; border-radius: 50%;
-      border: 2px dashed rgba(249,115,22,0.72);
-      animation: spinCW 8s linear infinite;
+      border: 2px dashed rgba(249,115,22,0.72); animation: spinCW 8s linear infinite;
     }
     .ai-ring-mid {
       position: absolute; width: 86px; height: 86px; border-radius: 50%;
       border: 2.5px solid transparent;
       border-top-color: #fb923c; border-right-color: #f97316;
       border-bottom-color: rgba(249,115,22,0.2);
-      animation: spinCCW 1.8s linear infinite;
-      box-shadow: 0 0 14px rgba(249,115,22,0.45);
+      animation: spinCCW 1.8s linear infinite; box-shadow: 0 0 14px rgba(249,115,22,0.45);
     }
     .ai-ring-inner {
       position: absolute; width: 70px; height: 70px; border-radius: 50%;
-      border: 1.5px dotted rgba(253,186,116,0.65);
-      animation: spinCW 3.8s linear infinite;
+      border: 1.5px dotted rgba(253,186,116,0.65); animation: spinCW 3.8s linear infinite;
     }
     .ai-center-content { position: relative; z-index: 3; text-align: center; padding: 0 6px; }
     .ai-main-status {
       font-family: 'Orbitron', sans-serif;
       font-size: 10px; font-weight: 900; letter-spacing: 0.6px;
-      color: #fff;
-      text-shadow: 0 0 10px rgba(249,115,22,0.9);
-      margin-bottom: 5px;
+      color: #fff; text-shadow: 0 0 10px rgba(249,115,22,0.9); margin-bottom: 5px;
     }
     .ai-sub-pill {
       display: inline-block; padding: 2px 8px; border-radius: 99px;
-      border: 1px solid rgba(249,115,22,0.8);
-      background: rgba(124, 45, 18, 0.6);
+      border: 1px solid rgba(249,115,22,0.8); background: rgba(124, 45, 18, 0.6);
       font-family: 'Orbitron', sans-serif;
-      font-size: 6.5px; font-weight: 800; letter-spacing: 0.6px;
-      color: #fed7aa;
+      font-size: 6.5px; font-weight: 800; letter-spacing: 0.6px; color: #fed7aa;
     }
-
-    /* Loading Bar View */
     .ai-load-bar {
       width: 112px; height: 5px; border-radius: 99px;
       background: rgba(255,255,255,0.12);
-      border: 1px solid rgba(249,115,22,0.45);
-      overflow: hidden; margin: 6px auto 0;
+      border: 1px solid rgba(249,115,22,0.45); overflow: hidden; margin: 6px auto 0;
     }
     .ai-load-fill {
       height: 100%; width: 0%;
       background: linear-gradient(90deg, #ea580c, #fbbf24);
-      box-shadow: 0 0 10px #f97316;
-      transition: width 0.1s linear;
+      box-shadow: 0 0 10px #f97316; transition: width 0.1s linear;
     }
-
     .ai-pred-num {
       font-family: 'Orbitron', sans-serif;
       font-size: 28px; font-weight: 900; line-height: 1;
-      color: #fbbf24;
-      text-shadow: 0 0 14px rgba(249,115,22,0.9);
+      color: #fbbf24; text-shadow: 0 0 14px rgba(249,115,22,0.9);
     }
     .ai-pred-meta { font-size: 7.5px; color: #cbd5e1; margin-top: 4px; }
     .ai-hidden { display: none !important; }
-
-    /* Buttons */
     .ai-footer { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
     .ai-btn-orange {
       height: 30px; border-radius: 99px;
       border: 1px solid #fdba74;
       background: linear-gradient(180deg, #fb923c 0%, #ea580c 100%);
-      color: #fff;
-      font-family: 'Orbitron', sans-serif;
+      color: #fff; font-family: 'Orbitron', sans-serif;
       font-size: 7.8px; font-weight: 900; letter-spacing: 0.5px;
-      cursor: pointer;
-      box-shadow: 0 4px 12px rgba(234,88,12,0.55);
+      cursor: pointer; box-shadow: 0 4px 12px rgba(234,88,12,0.55);
     }
     .ai-btn-orange:disabled {
       opacity: 0.65; cursor: not-allowed;
@@ -355,28 +505,109 @@
       height: 30px; border-radius: 99px;
       border: 1px solid rgba(148,163,184,0.35);
       background: linear-gradient(180deg, #27272a 0%, #09090b 100%);
-      color: #e2e8f0;
-      font-family: 'Orbitron', sans-serif;
-      font-size: 7.8px; font-weight: 800; letter-spacing: 0.5px;
-      cursor: pointer;
+      color: #e2e8f0; font-family: 'Orbitron', sans-serif;
+      font-size: 7.8px; font-weight: 800; letter-spacing: 0.5px; cursor: pointer;
     }
     .ai-btn-login-block {
       width: 100%; height: 26px; margin-top: 6px; border-radius: 99px;
-      border: 1px solid rgba(239,68,68,0.55);
-      background: rgba(127,29,29,0.35);
-      color: #fca5a5;
-      font-family: 'Orbitron', sans-serif;
-      font-size: 7.2px; font-weight: 800; letter-spacing: 0.5px;
-      cursor: pointer;
+      border: 1px solid rgba(239,68,68,0.55); background: rgba(127,29,29,0.35);
+      color: #fca5a5; font-family: 'Orbitron', sans-serif;
+      font-size: 7.2px; font-weight: 800; letter-spacing: 0.5px; cursor: pointer;
     }
-    .ai-btn-orange:active, .ai-btn-dark:active, .ai-btn-login-block:active { transform: scale(0.95); }
   </style>
 </head>
 <body>
 
+  <!-- FULLSCREEN RED SYS CORE STARTING BOOT ANIMATION -->
+  <div id="sys-boot">
+    <div>
+      <div class="sb-top-sub">SECURE ACCESS / CLEARANCE PROTOCOL</div>
+      <div class="sb-head">
+        <div class="sb-title">SYS CORE</div>
+        <div class="sb-status-pill"><i></i> <span id="sb-status-txt">LINKING</span></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="sb-radar-wrap">
+        <div class="sb-corner sb-c-tl"></div>
+        <div class="sb-corner sb-c-tr"></div>
+        <div class="sb-corner sb-c-bl"></div>
+        <div class="sb-corner sb-c-br"></div>
+        <div class="sb-radar-ticks"></div>
+        <div class="sb-radar-sweep"></div>
+        <div class="sb-cross-h"></div>
+        <div class="sb-cross-v"></div>
+        <div class="sb-cross-d1"></div>
+        <div class="sb-cross-d2"></div>
+        <div class="sb-ring sb-r1"></div>
+        <div class="sb-ring sb-r2"></div>
+        <div class="sb-ring sb-r3"></div>
+        <div class="sb-blip" style="top:58px; right:82px;"></div>
+        <div class="sb-blip" style="bottom:68px; left:74px; animation-delay:0.6s;"></div>
+        <div class="sb-center-dot"></div>
+      </div>
+      <div class="sb-link-txt">
+        <b id="sb-link-state">ESTABLISHING UPLINK</b>
+        <span>21.985, 61.217 :: FIX</span>
+      </div>
+    </div>
+
+    <div>
+      <div class="sb-card">
+        <div class="sb-card-head">
+          <span>SYSTEM MANIFEST</span>
+          <b id="sb-count">0/4</b>
+        </div>
+        <div class="sb-row">
+          <div class="sb-row-top"><span>Identity verification</span><b id="m-st-1">PENDING</b></div>
+          <div class="sb-bar"><i id="m-bar-1"></i></div>
+        </div>
+        <div class="sb-row">
+          <div class="sb-row-top"><span>Server handshake</span><b id="m-st-2">PENDING</b></div>
+          <div class="sb-bar"><i id="m-bar-2"></i></div>
+        </div>
+        <div class="sb-row">
+          <div class="sb-row-top"><span>Encryption layer</span><b id="m-st-3">PENDING</b></div>
+          <div class="sb-bar"><i id="m-bar-3"></i></div>
+        </div>
+        <div class="sb-row">
+          <div class="sb-row-top"><span>Device trust</span><b id="m-st-4">PENDING</b></div>
+          <div class="sb-bar"><i id="m-bar-4"></i></div>
+        </div>
+      </div>
+
+      <div class="sb-steps">
+        <div class="sb-step" id="st-1"><div class="sb-step-circle">01</div><span>INIT</span></div>
+        <div class="sb-step" id="st-2"><div class="sb-step-circle">02</div><span>AUTH</span></div>
+        <div class="sb-step" id="st-3"><div class="sb-step-circle">03</div><span>SCAN</span></div>
+        <div class="sb-step" id="st-4"><div class="sb-step-circle">04</div><span>READY</span></div>
+      </div>
+
+      <div class="sb-card" style="margin-bottom:0;">
+        <div class="sb-card-head">
+          <span>DIAGNOSTICS</span>
+          <b id="sb-avg">52% avg</b>
+        </div>
+        <div class="sb-diag-grid">
+          <div class="sb-diag-item"><span>CPU</span><div class="sb-bar"><i id="d-1" style="width:65%;"></i></div></div>
+          <div class="sb-diag-item"><span>GPU</span><div class="sb-bar"><i id="d-2" style="width:55%;"></i></div></div>
+          <div class="sb-diag-item"><span>RAM</span><div class="sb-bar"><i id="d-3" style="width:72%;"></i></div></div>
+          <div class="sb-diag-item"><span>NET</span><div class="sb-bar"><i id="d-4" style="width:68%;"></i></div></div>
+          <div class="sb-diag-item"><span>ENC</span><div class="sb-bar"><i id="d-5" style="width:82%;"></i></div></div>
+          <div class="sb-diag-item"><span>SEC</span><div class="sb-bar"><i id="d-6" style="width:76%;"></i></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Target Site -->
   <div id="frame-wrap">
     <iframe id="site-frame" scrolling="yes" allowfullscreen></iframe>
   </div>
+
+  <!-- Dark Green Overlay Covering Login Button -->
+  <div id="hide-login-overlay"></div>
 
   <!-- Live Win Toast -->
   <div id="live-toast">
@@ -428,20 +659,17 @@
         <div class="ai-ring-mid"></div>
         <div class="ai-ring-inner"></div>
 
-        <!-- Loading View -->
         <div id="view-loading" class="ai-center-content">
           <div class="ai-main-status">CONNECTING...</div>
           <div class="ai-sub-pill" id="load-pct">0%</div>
           <div class="ai-load-bar"><div class="ai-load-fill" id="load-fill"></div></div>
         </div>
 
-        <!-- Locked View -->
         <div id="view-locked" class="ai-center-content ai-hidden">
           <div class="ai-main-status">REGISTER FIRST</div>
           <div class="ai-sub-pill">ACCESS LOCKED</div>
         </div>
 
-        <!-- Live View -->
         <div id="view-live" class="ai-center-content ai-hidden">
           <div class="ai-pred-num" id="pred-num">9</div>
           <div class="ai-sub-pill" id="pred-size">BIG</div>
@@ -449,7 +677,6 @@
         </div>
       </div>
 
-      <!-- Locked Footer -->
       <div id="footer-locked" class="ai-hidden">
         <div class="ai-footer">
           <button class="ai-btn-orange" id="btn-register">REGISTER</button>
@@ -458,7 +685,6 @@
         <button class="ai-btn-login-block" id="btn-login-denied">LOGIN (LOCKED)</button>
       </div>
 
-      <!-- Live Footer -->
       <div id="footer-live" class="ai-hidden">
         <div class="ai-footer">
           <button class="ai-btn-orange" id="btn-execute">ANALYZE</button>
@@ -478,7 +704,49 @@
       document.getElementById("site-frame").src = TARGET_SITE;
       document.getElementById("btn-logo-img").src = LOGO_URL;
 
-      // 1. LIVE WIN TOAST
+      // 1. SYS CORE STARTING BOOT ANIMATION (~3.6s)
+      const sysBoot = document.getElementById("sys-boot");
+      const sbCount = document.getElementById("sb-count");
+      const sbStatusTxt = document.getElementById("sb-status-txt");
+      const sbLinkState = document.getElementById("sb-link-state");
+      const sbAvg = document.getElementById("sb-avg");
+
+      const diagTimer = setInterval(() => {
+        let sum = 0;
+        for (let i = 1; i <= 6; i++) {
+          const val = 55 + Math.floor(Math.random() * 40);
+          sum += val;
+          document.getElementById("d-" + i).style.width = val + "%";
+        }
+        sbAvg.textContent = Math.round(sum / 6) + "% avg";
+      }, 280);
+
+      let step = 0;
+      function advanceManifest() {
+        step++;
+        if (step <= 4) {
+          document.getElementById("m-bar-" + step).style.width = "100%";
+          const st = document.getElementById("m-st-" + step);
+          st.textContent = "OK";
+          st.classList.add("ok");
+          document.getElementById("st-" + step).classList.add("active");
+          sbCount.textContent = step + "/4";
+        }
+        if (step === 4) {
+          sbStatusTxt.textContent = "SYSTEM LIVE";
+          sbLinkState.textContent = "LINK SECURED";
+          setTimeout(() => {
+            clearInterval(diagTimer);
+            sysBoot.classList.add("done");
+          }, 750);
+        }
+      }
+      setTimeout(advanceManifest, 600);
+      setTimeout(advanceManifest, 1250);
+      setTimeout(advanceManifest, 1900);
+      setTimeout(advanceManifest, 2550);
+
+      // 2. LIVE WIN TOAST
       const toast = document.getElementById("live-toast");
       const toastMsg = document.getElementById("toast-msg");
       const toastAvatar = document.getElementById("toast-avatar");
@@ -500,10 +768,10 @@
         void toast.offsetWidth;
         toast.classList.add("show");
       }
-      setTimeout(showNextToast, 1200);
+      setTimeout(showNextToast, 4200);
       setInterval(showNextToast, 7000);
 
-      // 2. PANEL STATE & LOADING ANIMATION
+      // 3. PANEL STATE & LOADING ANIMATION
       const btn = document.getElementById("alpha-net-btn");
       const panel = document.getElementById("ai-panel");
       const authScreen = document.getElementById("auth-screen");
@@ -516,7 +784,6 @@
       const loadPct = document.getElementById("load-pct");
 
       let loadTimer = null;
-
       function startLoadingThenShowLocked() {
         clearInterval(loadTimer);
         viewLoading.classList.remove("ai-hidden");
@@ -524,7 +791,6 @@
         viewLive.classList.add("ai-hidden");
         footerLocked.classList.add("ai-hidden");
         footerLive.classList.add("ai-hidden");
-
         let p = 0;
         loadFill.style.width = "0%";
         loadPct.textContent = "0%";
@@ -541,7 +807,6 @@
         }, 70);
       }
 
-      // Open panel ONLY when logo is tapped (logo hides while panel is open)
       function openPanel() {
         btn.classList.add("hide-icon");
         panel.classList.add("show");
@@ -555,26 +820,20 @@
 
       document.getElementById("btn-min-1").addEventListener("click", hidePanel);
       document.getElementById("btn-min-2").addEventListener("click", hidePanel);
-
-      // REGISTER button -> opens Register link directly (NO denied screen)
       document.getElementById("btn-register").addEventListener("click", () => {
         document.getElementById("site-frame").src = TARGET_SITE;
         hidePanel();
       });
-
-      // LOGIN button -> triggers red AUTH REQUIRED screen
       document.getElementById("btn-login-denied").addEventListener("click", () => {
         authScreen.classList.add("show");
       });
-
-      // Red alert's CREATE ACCOUNT -> closes alert & opens Register link
       document.getElementById("auth-create-btn").addEventListener("click", () => {
         authScreen.classList.remove("show");
         document.getElementById("site-frame").src = TARGET_SITE;
         hidePanel();
       });
 
-      // 3. PERIOD + 1-MIN LOCK (for live mode)
+      // 4. PERIOD + 1-MIN LOCK
       const predNum = document.getElementById("pred-num");
       const predSize = document.getElementById("pred-size");
       const predPeriod = document.getElementById("pred-period");
@@ -616,7 +875,7 @@
         }, 65);
       });
 
-      // 4. DRAGGABLE LOGO & PANEL
+      // 5. DRAGGABLE LOGO & PANEL
       function makeDraggable(target, handle, onTap) {
         let down = false, moved = false, sx = 0, sy = 0, ol = 0, ot = 0;
         handle.addEventListener("pointerdown", (e) => {
