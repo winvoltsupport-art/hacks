@@ -376,4 +376,276 @@
   </div>
 
   <!-- Floating Draggable Icon -->
-  <button id="alpha-net-btn" title="Hold to drag, 
+  <button id="alpha-net-btn" title="Hold to drag, Tap to open">
+    <img id="btn-logo-img" alt="Logo" />
+  </button>
+
+  <!-- =====================================================================
+   *  POPUP DESIGN HTML START
+   * ===================================================================== -->
+  <div id="qc-panel">
+    <div class="qc-tab-t"></div><div class="qc-tab-b"></div>
+    <div class="qc-tab-l"></div><div class="qc-tab-r"></div>
+
+    <div class="qc-inner">
+      <div class="qc-scanline"></div>
+      <div class="qc-scanline-2"></div>
+      <div class="qc-pt p1"></div><div class="qc-pt p2"></div>
+      <div class="qc-pt p3"></div><div class="qc-pt p4"></div>
+      <div class="rivet r-tl"></div><div class="rivet r-tr"></div>
+      <div class="rivet r-bl"></div><div class="rivet r-br"></div>
+
+      <div class="qc-head" id="qc-drag-handle">
+        <div class="qc-handle-pill">
+          <i class="qc-cyan-dot"></i>
+          <span class="qc-handle-name" id="qc-handle-text">TEAM ALPHA</span>
+        </div>
+        <div class="qc-title-box">
+          <div class="qc-core-title">QUANTUM CORE</div>
+          <div class="qc-mini-bars"><i></i><i></i><i></i></div>
+        </div>
+      </div>
+
+      <div class="qc-stage">
+        <div class="qc-led-grid left"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        <div class="qc-led-grid right"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+
+        <div class="qc-orbit-outer">
+          <div class="qc-radar-sweep"></div>
+          <div class="qc-ring-ticks"></div>
+          <div class="qc-ring-gold"><i class="qc-ring-dot"></i></div>
+          <div class="qc-ring-inner"></div>
+          <div class="qc-ball" id="qc-ball">
+            <div class="qc-ball-inner" id="qc-ball-num">9</div>
+          </div>
+        </div>
+
+        <div class="qc-size-pill" id="qc-size-text">BIG</div>
+      </div>
+
+      <div class="qc-telemetry">
+        <div class="qc-sys">
+          SYS.OPT // 01
+          <div class="qc-sys-bars"><i></i><i></i><i></i></div>
+        </div>
+        <div class="qc-stats">
+          <div>NODE: <b id="qc-node">0.9714</b></div>
+          <div>P: <b id="qc-prd">10738</b></div>
+          <div class="qc-hit">● STATUS: <span id="qc-status">HIT</span></div>
+        </div>
+      </div>
+
+      <div class="qc-footer">
+        <div class="qc-gauge">
+          <div class="qc-arc"><b id="qc-load">100%</b></div>
+          <span>CORE LOAD</span>
+        </div>
+        <button class="qc-btn-reset" id="qc-reset-btn" title="Sync">↻</button>
+        <button class="qc-btn-exec" id="qc-exec-btn">EXECUTE</button>
+        <button class="qc-btn-hide" id="qc-hide-btn">HIDE ⌄</button>
+      </div>
+    </div>
+  </div>
+  <!-- =====================================================================
+   *  POPUP DESIGN HTML END
+   * ===================================================================== -->
+
+  <script>
+    /* =====================================================================
+     *  1. TARGET WEBSITE LINK
+     * ===================================================================== */
+    const TARGET_SITE = "https://www.dmplay20.com/#/register?invitationCode=599831527403";
+
+    /* =====================================================================
+     *  2. POPUP LOGO LINK
+     * ===================================================================== */
+    const LOGO_URL = "logo.jpg";
+
+    /* =====================================================================
+     *  3. BOOT SCREEN TITLE
+     * ===================================================================== */
+    const BOOT_TITLE = "ALPHA PANEL 2.0";
+
+    /* =====================================================================
+     *  4. POPUP TOOL NAME
+     * ===================================================================== */
+    const TOOL_NAME = "TEAM ALPHA";
+
+    /* =====================================================================
+     *  5. AUTO TIME-BASED PERIOD SERIES (17:47 IST = 10738)
+     * ===================================================================== */
+    const BASE_PERIOD = 10738;
+    const BASE_TIME_ISO = "2027-01-01T17:47:00+05:30";
+
+    (function() {
+      document.getElementById("site-frame").src = TARGET_SITE;
+      document.getElementById("btn-logo-img").src = LOGO_URL;
+      document.getElementById("boot-logo-img").src = LOGO_URL;
+      document.getElementById("boot-title").textContent = BOOT_TITLE;
+      document.getElementById("qc-handle-text").textContent = TOOL_NAME;
+
+      // 1. STARTUP BOOT ANIMATION
+      const bootOverlay = document.getElementById("boot-overlay");
+      const bootLog = document.getElementById("boot-log");
+      const progFill = document.getElementById("prog-fill");
+      const progPct = document.getElementById("prog-pct");
+      const progLabel = document.getElementById("prog-label");
+      const stCpu = document.getElementById("st-cpu");
+      const logs = [
+        "> Initializing secure kernel...",
+        "> Loading " + BOOT_TITLE + " modules...",
+        "> Synchronizing encrypted core...",
+        "> Verifying system integrity...",
+        "> Establishing live signal...",
+        "> " + BOOT_TITLE + " // READY"
+      ];
+      let pct = 0, logIdx = 0;
+      const bootTimer = setInterval(() => {
+        pct = Math.min(100, pct + 5);
+        progFill.style.width = pct + "%";
+        progPct.textContent = pct + "%";
+        stCpu.textContent = (40 + Math.floor(Math.random() * 25)) + "%";
+        if (pct >= 10) document.getElementById("sc-1").classList.add("active");
+        if (pct >= 35) { document.getElementById("sc-2").classList.add("active"); progLabel.textContent = "LOADING MODULES"; }
+        if (pct >= 65) { document.getElementById("sc-3").classList.add("active"); progLabel.textContent = "VERIFYING SYSTEM"; }
+        if (pct >= 95) { document.getElementById("sc-4").classList.add("active"); progLabel.textContent = "SYSTEM READY"; }
+        if (logIdx < logs.length && pct >= (logIdx + 1) * 16) {
+          const line = document.createElement("div");
+          line.className = logIdx === logs.length - 1 ? "ok" : "";
+          line.textContent = logs[logIdx++];
+          bootLog.appendChild(line);
+        }
+        if (pct >= 100) {
+          clearInterval(bootTimer);
+          setTimeout(() => bootOverlay.classList.add("done"), 350);
+        }
+      }, 110);
+
+      // 2. QUANTUM CORE LOGIC + 1-MINUTE LOCK
+      const btn = document.getElementById("alpha-net-btn");
+      const panel = document.getElementById("qc-panel");
+      const dragHandle = document.getElementById("qc-drag-handle");
+      const execBtn = document.getElementById("qc-exec-btn");
+      const resetBtn = document.getElementById("qc-reset-btn");
+      const hideBtn = document.getElementById("qc-hide-btn");
+
+      const ball = document.getElementById("qc-ball");
+      const ballNum = document.getElementById("qc-ball-num");
+      const sizeText = document.getElementById("qc-size-text");
+      const prdEl = document.getElementById("qc-prd");
+      const nodeEl = document.getElementById("qc-node");
+      const loadEl = document.getElementById("qc-load");
+      const statusEl = document.getElementById("qc-status");
+
+      const baseMs = new Date(BASE_TIME_ISO).getTime();
+      let lastExecPeriod = null;
+
+      function getCurrentPeriod() {
+        const diffMinutes = Math.floor((Date.now() - baseMs) / 60000);
+        return BASE_PERIOD + diffMinutes;
+      }
+
+      function updateClockAndLock() {
+        const currentPeriod = getCurrentPeriod();
+        prdEl.textContent = currentPeriod;
+        if (Math.random() > 0.55) {
+          nodeEl.textContent = (0.94 + Math.random() * 0.059).toFixed(4);
+        }
+        if (lastExecPeriod === currentPeriod) {
+          const secsLeft = 60 - new Date().getSeconds();
+          execBtn.disabled = true;
+          execBtn.textContent = "WAIT " + secsLeft + "S";
+          statusEl.textContent = "LOCKED";
+        } else {
+          execBtn.disabled = false;
+          execBtn.textContent = "EXECUTE";
+          statusEl.textContent = "HIT";
+        }
+      }
+
+      updateClockAndLock();
+      setInterval(updateClockAndLock, 1000);
+
+      function runCoreExecute() {
+        const currentPeriod = getCurrentPeriod();
+        if (lastExecPeriod === currentPeriod) return;
+        lastExecPeriod = currentPeriod;
+
+        let ticks = 0;
+        const spin = setInterval(() => {
+          ticks++;
+          ballNum.textContent = Math.floor(Math.random() * 10);
+          loadEl.textContent = (55 + Math.floor(Math.random() * 45)) + "%";
+          if (ticks >= 10) {
+            clearInterval(spin);
+            const num = Math.floor(Math.random() * 10);
+            const isBig = num >= 5;
+            ballNum.textContent = num;
+            sizeText.textContent = isBig ? "BIG" : "SMALL";
+            ball.classList.toggle("red-ball", num % 2 === 0);
+            loadEl.textContent = "100%";
+            nodeEl.textContent = (0.95 + Math.random() * 0.049).toFixed(4);
+            updateClockAndLock();
+          }
+        }, 65);
+      }
+
+      execBtn.addEventListener("click", runCoreExecute);
+      resetBtn.addEventListener("click", () => {
+        nodeEl.textContent = (0.95 + Math.random() * 0.049).toFixed(4);
+        updateClockAndLock();
+      });
+
+      function openPanel() {
+        btn.classList.add("hide-icon");
+        panel.classList.add("show");
+        updateClockAndLock();
+      }
+      function hidePanel() {
+        panel.classList.remove("show");
+        btn.classList.remove("hide-icon");
+      }
+      hideBtn.addEventListener("click", hidePanel);
+
+      function makeDraggable(target, handle, onTap) {
+        let isDragging = false, moved = false;
+        let startX = 0, startY = 0, origLeft = 0, origTop = 0;
+
+        handle.addEventListener("pointerdown", (e) => {
+          isDragging = true; moved = false;
+          const rect = target.getBoundingClientRect();
+          target.style.left = rect.left + "px";
+          target.style.top = rect.top + "px";
+          target.style.right = "auto";
+          target.style.bottom = "auto";
+          target.style.transform = "none";
+          startX = e.clientX; startY = e.clientY;
+          origLeft = rect.left; origTop = rect.top;
+          handle.setPointerCapture(e.pointerId);
+        });
+
+        handle.addEventListener("pointermove", (e) => {
+          if (!isDragging) return;
+          const dx = e.clientX - startX;
+          const dy = e.clientY - startY;
+          if (Math.abs(dx) > 4 || Math.abs(dy) > 4) moved = true;
+          const maxX = window.innerWidth - target.offsetWidth - 6;
+          const maxY = window.innerHeight - target.offsetHeight - 6;
+          target.style.left = Math.max(6, Math.min(origLeft + dx, maxX)) + "px";
+          target.style.top = Math.max(6, Math.min(origTop + dy, maxY)) + "px";
+        });
+
+        handle.addEventListener("pointerup", (e) => {
+          if (!isDragging) return;
+          isDragging = false;
+          handle.releasePointerCapture(e.pointerId);
+          if (!moved && typeof onTap === "function") onTap();
+        });
+      }
+
+      makeDraggable(btn, btn, openPanel);
+      makeDraggable(panel, dragHandle);
+    })();
+  </script>
+</body>
+</html>
