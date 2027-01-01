@@ -3,518 +3,376 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Quantum Core — Team Alpha</title>
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+  <title>AI Admin Panel — 6E.CLUB</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;900&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
       width: 100%; height: 100%;
-      margin: 0; padding: 0;
       overflow: hidden;
-      background: #050507;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background: #050403;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       color: #f8fafc;
     }
 
-    /* Fullscreen Scrollable Target Site Wrapper */
+    /* Fullscreen Target Site Wrapper */
     #frame-wrap {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
+      position: fixed; inset: 0;
+      width: 100%; height: 100%;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
       z-index: 1;
-      background: #050507;
+      background: #050403;
     }
     #site-frame {
-      width: 100%;
-      height: 100%;
-      min-height: 100vh;
-      border: none;
-      display: block;
-      background: #050507;
-      touch-action: auto;
-    }
-
-    /* Fullscreen Dark Access Denied Screen */
-    #denied-screen {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 99999;
-      background: rgba(3, 5, 8, 0.96);
-      backdrop-filter: blur(8px);
-      align-items: center;
-      justify-content: center;
-      flex-direction: column;
-      text-align: center;
-      padding: 24px;
-    }
-    #denied-screen.show { display: flex; }
-    .denied-icon {
-      font-size: 46px;
-      margin-bottom: 12px;
-      filter: drop-shadow(0 0 18px rgba(239, 68, 68, 0.85));
-    }
-    .denied-title {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 26px;
-      font-weight: 900;
-      color: #ef4444;
-      letter-spacing: 2px;
-      text-shadow: 0 0 20px rgba(239, 68, 68, 0.8);
-    }
-    .denied-msg {
-      font-size: 12px;
-      color: #cbd5e1;
-      line-height: 1.5;
-      margin: 10px 0 20px;
-      max-width: 280px;
-    }
-    .denied-btn {
-      padding: 11px 26px;
-      border-radius: 99px;
-      border: 1.5px solid #fef08a;
-      background: linear-gradient(180deg, #fde047 0%, #f59e0b 65%, #b45309 100%);
-      color: #1c1203;
-      font-family: 'Orbitron', sans-serif;
-      font-weight: 900;
-      font-size: 11px;
-      letter-spacing: 0.8px;
-      cursor: pointer;
-      box-shadow: 0 0 18px rgba(245, 158, 11, 0.55);
+      width: 100%; height: 100%; min-height: 100vh;
+      border: none; display: block; background: #050403;
     }
 
     /* ============================================================
-       KEYFRAME ANIMATIONS
+       KEYFRAMES
        ============================================================ */
     @keyframes spinCW { to { transform: rotate(360deg); } }
     @keyframes spinCCW { to { transform: rotate(-360deg); } }
-    @keyframes pulseGlow { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.85; transform: scale(0.96); } }
-    @keyframes scanMove { 0% { top: -25%; opacity: 0; } 20% { opacity: 0.7; } 80% { opacity: 0.7; } 100% { top: 120%; opacity: 0; } }
-    @keyframes ledBlink { 0%, 100% { opacity: 0.15; } 50% { opacity: 1; box-shadow: 0 0 6px currentColor; } }
-    @keyframes shimmerText { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
-    @keyframes floatParticle { 0%, 100% { transform: translateY(0) scale(1); opacity: 0.4; } 50% { transform: translateY(-10px) scale(1.3); opacity: 1; } }
-    @keyframes borderPulse { 0%, 100% { box-shadow: 0 16px 40px rgba(0,0,0,0.92), 0 0 18px rgba(56,189,248,0.32), inset 0 0 12px rgba(251,191,36,0.22); } 50% { box-shadow: 0 16px 40px rgba(0,0,0,0.92), 0 0 32px rgba(251,191,36,0.48), inset 0 0 16px rgba(56,189,248,0.38); } }
-    @keyframes execSweep { 0% { left: -60%; } 100% { left: 130%; } }
-    @keyframes gaugePulse { 0%, 100% { filter: drop-shadow(0 0 3px #fbbf24); } 50% { filter: drop-shadow(0 0 10px #fbbf24); } }
-    @keyframes radarSweep { to { transform: rotate(360deg); } }
-
-    /* Drag Bubble Trail */
-    .drag-bubble {
-      position: fixed;
-      border-radius: 50%;
-      pointer-events: none;
-      z-index: 9997;
-      transform: translate(-50%, -50%) scale(1);
-      animation: bubbleFade 0.65s ease-out forwards;
+    @keyframes pulseOrange {
+      0%, 100% { box-shadow: 0 0 18px rgba(249,115,22,0.45), inset 0 0 12px rgba(249,115,22,0.22); }
+      50% { box-shadow: 0 0 32px rgba(249,115,22,0.75), inset 0 0 18px rgba(249,115,22,0.38); }
     }
-    @keyframes bubbleFade {
-      0% { opacity: 0.9; transform: translate(-50%, -50%) scale(1); }
-      100% { opacity: 0; transform: translate(-50%, -95%) scale(0.2); }
+    @keyframes toastDrop {
+      0% { opacity: 0; transform: translate(-50%, -22px) scale(0.95); }
+      12% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+      88% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -18px) scale(0.95); }
     }
-
-    /* Analyze Star Burst */
-    .star-burst {
-      position: absolute;
-      left: 50%; top: 50%;
-      font-size: 13px;
-      pointer-events: none;
-      z-index: 10;
-      animation: starFly 0.85s ease-out forwards;
-    }
-    @keyframes starFly {
-      0% { opacity: 1; transform: translate(-50%, -50%) scale(0.6) rotate(0deg); }
-      100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(1.25) rotate(220deg); }
+    @keyframes blinkDot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.25; }
     }
 
     /* ============================================================
-       FULLSCREEN STARTUP BOOT SCREEN
+       TOP LIVE WIN TOAST NOTIFICATION
        ============================================================ */
-    #boot-overlay {
-      position: fixed; inset: 0; z-index: 10000;
-      background: radial-gradient(circle at center, #181308 0%, #050507 72%);
+    #live-toast {
+      position: fixed;
+      top: 14px; left: 50%;
+      transform: translateX(-50%);
+      z-index: 9996;
+      display: flex; align-items: center; gap: 10px;
+      padding: 8px 14px 8px 9px;
+      min-width: 268px; max-width: calc(100vw - 24px);
+      background: rgba(34, 36, 40, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 18px;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.65);
+      backdrop-filter: blur(10px);
+      pointer-events: none;
+      opacity: 0;
+    }
+    #live-toast.show {
+      animation: toastDrop 3.8s ease forwards;
+    }
+    .toast-avatar-wrap {
+      position: relative; width: 38px; height: 38px; flex-shrink: 0;
+    }
+    .toast-avatar {
+      width: 38px; height: 38px; border-radius: 50%;
+      border: 2px solid #22c55e;
+      background: radial-gradient(circle at 30% 30%, #334155, #0f172a);
       display: flex; align-items: center; justify-content: center;
-      padding: 16px; transition: opacity 0.45s ease, visibility 0.45s ease;
+      font-weight: 900; font-size: 14px; color: #f8fafc;
+      box-shadow: 0 0 12px rgba(34,197,94,0.55);
+      object-fit: cover;
     }
-    #boot-overlay.done { opacity: 0; visibility: hidden; pointer-events: none; }
-    .boot-card {
-      width: 100%; max-width: 390px;
-      background: rgba(8, 8, 10, 0.97);
-      border: 2px solid rgba(245, 185, 66, 0.65);
-      border-radius: 20px; padding: 22px 18px;
-      box-shadow: 0 0 55px rgba(245, 185, 66, 0.24), 0 26px 70px rgba(0, 0, 0, 0.95);
+    .toast-trophy {
+      position: absolute; right: -2px; bottom: -2px;
+      width: 15px; height: 15px; border-radius: 50%;
+      background: #22c55e; color: #052e16;
+      font-size: 9px; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 0 6px rgba(34,197,94,0.8);
     }
-    .boot-top {
-      font-size: 12px; font-weight: 900; letter-spacing: 1.2px; color: #f5b942;
-      padding-bottom: 10px; margin-bottom: 14px;
-      border-bottom: 1px solid rgba(245, 185, 66, 0.25);
+    .toast-body { flex: 1; text-align: left; }
+    .toast-top {
+      font-size: 9px; font-weight: 800; letter-spacing: 0.5px;
+      color: #4ade80; display: flex; align-items: center; gap: 4px;
     }
-    .boot-logo-wrap { position: relative; width: 102px; height: 102px; margin: 4px auto 14px; display: flex; align-items: center; justify-content: center; }
-    .boot-ring { position: absolute; inset: 0; border-radius: 50%; border: 3px solid transparent; border-top-color: #f5b942; border-right-color: #f5b942; animation: spinCW 1.1s linear infinite; }
-    .boot-ring-2 { position: absolute; inset: 7px; border-radius: 50%; border: 2px dashed rgba(245, 185, 66, 0.6); animation: spinCCW 2.2s linear infinite; }
-    .boot-logo-img { width: 78px; height: 78px; border-radius: 50%; object-fit: cover; border: 2px solid rgba(245, 185, 66, 0.85); background: #111; }
-    .boot-h { text-align: center; font-size: 19px; font-weight: 900; letter-spacing: 1.6px; color: #f5b942; font-family: 'Orbitron', sans-serif; text-shadow: 0 0 14px rgba(245,185,66,0.45); }
-    .boot-sub { text-align: center; font-size: 10.5px; color: #94a3b8; letter-spacing: 1.2px; margin: 4px 0 14px; }
-    .stat-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 12px; }
-    .s-box { border: 1px solid rgba(245, 185, 66, 0.32); background: rgba(245, 185, 66, 0.07); border-radius: 8px; padding: 8px 3px; text-align: center; }
-    .s-box span { display: block; font-size: 8.5px; color: #94a3b8; margin-bottom: 2px; }
-    .s-box b { font-size: 12px; color: #f5b942; }
-    .terminal { background: #040406; border: 1.5px solid rgba(245, 185, 66, 0.34); border-radius: 10px; padding: 11px; height: 118px; overflow: hidden; font-size: 11px; line-height: 1.55; color: #e2e8f0; margin-bottom: 12px; }
-    .terminal .ok { color: #f5b942; font-weight: 800; }
-    .prog-head { display: flex; justify-content: space-between; font-size: 10.5px; font-weight: 800; color: #f5b942; margin-bottom: 6px; }
-    .prog-track { width: 100%; height: 7px; background: rgba(255, 255, 255, 0.1); border-radius: 99px; overflow: hidden; margin-bottom: 12px; }
-    .prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #b45309, #f5b942); transition: width 0.14s linear; }
-    .steps-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-    .st-chip { border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 8px; padding: 6px 2px; text-align: center; font-size: 9px; font-weight: 800; color: #64748b; }
-    .st-chip.active { border-color: #f5b942; color: #f5b942; background: rgba(245, 185, 66, 0.14); }
+    .toast-top i {
+      width: 5px; height: 5px; border-radius: 50%;
+      background: #4ade80; display: inline-block;
+      animation: blinkDot 1s infinite;
+    }
+    .toast-msg {
+      font-size: 12px; font-weight: 700; color: #f8fafc; margin-top: 1px;
+    }
+    .toast-msg span { color: #4ade80; font-weight: 800; }
+    .toast-time {
+      font-size: 10px; color: #94a3b8; align-self: flex-start; margin-top: 2px;
+    }
 
     /* ============================================================
-       DRAGGABLE FLOATING APP LOGO (60x60)
+       FULLSCREEN RED AUTH REQUIRED ALERT
+       ============================================================ */
+    #auth-screen {
+      display: none;
+      position: fixed; inset: 0;
+      z-index: 99999;
+      background: rgba(4, 4, 6, 0.90);
+      backdrop-filter: blur(8px);
+      align-items: center; justify-content: center;
+      padding: 20px;
+    }
+    #auth-screen.show { display: flex; }
+    .auth-card {
+      width: 100%; max-width: 318px;
+      background: radial-gradient(circle at 50% 0%, rgba(153,27,27,0.42) 0%, rgba(12,6,8,0.98) 65%);
+      border: 1.5px solid rgba(239, 68, 68, 0.65);
+      border-top: 3px solid #ef4444;
+      border-radius: 20px;
+      padding: 26px 20px 22px;
+      text-align: center;
+      box-shadow: 0 0 42px rgba(239, 68, 68, 0.35), 0 22px 55px rgba(0,0,0,0.95);
+    }
+    .auth-icon {
+      width: 58px; height: 58px; margin: 0 auto 14px;
+      border-radius: 50%;
+      border: 2px solid rgba(239, 68, 68, 0.7);
+      background: rgba(239, 68, 68, 0.14);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 26px; color: #f87171;
+      box-shadow: 0 0 22px rgba(239, 68, 68, 0.45);
+    }
+    .auth-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 19px; font-weight: 900; letter-spacing: 1.5px;
+      color: #ef4444;
+      text-shadow: 0 0 14px rgba(239, 68, 68, 0.65);
+      margin-bottom: 10px;
+    }
+    .auth-desc {
+      font-size: 12.5px; line-height: 1.5; color: #e2e8f0;
+      margin-bottom: 20px;
+    }
+    .auth-btn {
+      width: 100%; height: 42px; border-radius: 11px; border: none;
+      background: linear-gradient(180deg, #ff3b4f 0%, #dc2626 100%);
+      color: #ffffff;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 11.5px; font-weight: 900; letter-spacing: 1.2px;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(220, 38, 38, 0.55);
+    }
+    .auth-btn:active { transform: scale(0.97); }
+
+    /* ============================================================
+       FLOATING DRAGGABLE APP LOGO (60x60)
        ============================================================ */
     #alpha-net-btn {
-      position: fixed; right: 16px; bottom: 26px; z-index: 9998;
-      width: 60px; height: 60px; border-radius: 18px;
-      background: linear-gradient(145deg, #0b1220, #05070a);
-      border: 2.5px solid #f5b942;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.75), 0 0 22px rgba(56, 189, 248, 0.55), 0 0 14px rgba(245, 185, 66, 0.55);
+      position: fixed; right: 16px; bottom: 26px; z-index: 9997;
+      width: 60px; height: 60px; border-radius: 50%;
+      background: radial-gradient(circle, #1c1006, #050302);
+      border: 2.5px solid #f97316;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.8), 0 0 18px rgba(249,115,22,0.65);
       cursor: grab; overflow: hidden; padding: 2px;
       display: flex; align-items: center; justify-content: center;
       touch-action: none; user-select: none;
-      animation: pulseGlow 2.4s infinite;
     }
     #alpha-net-btn img {
-      width: 100%; height: 100%; object-fit: cover;
-      border-radius: 14px; pointer-events: none;
+      width: 100%; height: 100%; object-fit: cover; border-radius: 50%; pointer-events: none;
     }
-    #alpha-net-btn:active { cursor: grabbing; transform: scale(0.92); }
     #alpha-net-btn.hide-icon { display: none !important; }
 
-    /* =====================================================================
-     *  POPUP DESIGN CSS START (POLISHED QUANTUM CORE)
-     * ===================================================================== */
-    #qc-panel {
-      position: fixed; left: 50%; top: 50%;
+    /* ============================================================
+       ORANGE / BLACK METALLIC AI ADMIN PANEL
+       ============================================================ */
+    #ai-panel {
+      position: fixed; left: 50%; top: 52%;
       transform: translate(-50%, -50%);
-      z-index: 9999;
-      width: 242px;
-      max-width: calc(100vw - 20px);
-      padding: 5px;
-      border-radius: 17px;
-      background: linear-gradient(145deg, #f1f5f9 0%, #475569 22%, #0f172a 50%, #94a3b8 78%, #1e293b 100%);
-      animation: borderPulse 3s ease-in-out infinite;
+      z-index: 9998;
+      width: 268px; max-width: calc(100vw - 20px);
+      border-radius: 18px;
+      padding: 2px;
+      background: linear-gradient(155deg, #fb923c 0%, #431407 35%, #1c1917 65%, #f97316 100%);
+      animation: pulseOrange 3s ease-in-out infinite;
       display: none; user-select: none;
     }
-    #qc-panel.show { display: block; }
+    #ai-panel.show { display: block; }
 
-    .qc-tab-t, .qc-tab-b, .qc-tab-l, .qc-tab-r {
-      position: absolute; background: linear-gradient(180deg, #e2e8f0, #334155);
-      border: 1px solid rgba(255,255,255,0.65); border-radius: 99px;
-      box-shadow: 0 0 8px rgba(0,0,0,0.65);
-    }
-    .qc-tab-t { top: -3px; left: 50%; transform: translateX(-50%); width: 48px; height: 4.5px; }
-    .qc-tab-b { bottom: -3px; left: 50%; transform: translateX(-50%); width: 48px; height: 4.5px; }
-    .qc-tab-l { left: -3px; top: 50%; transform: translateY(-50%); width: 4.5px; height: 44px; }
-    .qc-tab-r { right: -3px; top: 50%; transform: translateY(-50%); width: 4.5px; height: 44px; }
-
-    .qc-inner {
-      position: relative; overflow: hidden;
-      border-radius: 12px;
+    .ai-inner {
+      border-radius: 16px;
       background:
-        radial-gradient(circle at 50% 42%, rgba(20, 44, 66, 0.96) 0%, #06090e 76%),
-        radial-gradient(rgba(148, 163, 184, 0.25) 1px, transparent 1px);
-      background-size: 100% 100%, 13px 13px;
-      border: 1px solid rgba(255,255,255,0.18);
-      padding: 9px 9px 8px;
-      backdrop-filter: blur(8px);
+        radial-gradient(circle at 50% 54%, rgba(124, 45, 18, 0.42) 0%, #090605 74%),
+        linear-gradient(rgba(249,115,22,0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(249,115,22,0.06) 1px, transparent 1px);
+      background-size: 100% 100%, 16px 16px, 16px 16px;
+      padding: 10px 10px 10px;
+      position: relative;
+      overflow: hidden;
     }
 
-    .qc-scanline {
-      position: absolute; left: 0; right: 0; height: 22px; pointer-events: none; z-index: 1;
-      background: linear-gradient(180deg, transparent, rgba(56, 189, 248, 0.24), transparent);
-      animation: scanMove 2.6s linear infinite;
-    }
-    .qc-scanline-2 {
-      position: absolute; left: 0; right: 0; height: 10px; pointer-events: none; z-index: 1;
-      background: linear-gradient(180deg, transparent, rgba(251, 191, 36, 0.18), transparent);
-      animation: scanMove 4.1s linear infinite reverse;
-    }
-
-    .qc-pt {
-      position: absolute; width: 2.5px; height: 2.5px; border-radius: 50%;
-      background: #fbbf24; box-shadow: 0 0 6px #fbbf24; pointer-events: none; z-index: 1;
-      animation: floatParticle 2.5s ease-in-out infinite;
-    }
-    .p1 { top: 22%; left: 18%; animation-delay: 0s; background: #38bdf8; box-shadow: 0 0 6px #38bdf8; }
-    .p2 { top: 68%; left: 14%; animation-delay: 0.8s; }
-    .p3 { top: 28%; right: 16%; animation-delay: 0.4s; }
-    .p4 { top: 64%; right: 20%; animation-delay: 1.2s; background: #38bdf8; box-shadow: 0 0 6px #38bdf8; }
-
-    .rivet {
-      position: absolute; width: 5px; height: 5px; border-radius: 50%; z-index: 2;
-      background: radial-gradient(circle at 30% 30%, #ffffff, #475569);
-      box-shadow: 0 1px 2px rgba(0,0,0,0.8);
-    }
-    .r-tl { top: 5px; left: 5px; } .r-tr { top: 5px; right: 5px; }
-    .r-bl { bottom: 5px; left: 5px; } .r-br { bottom: 5px; right: 5px; }
-
-    .qc-head {
-      position: relative; z-index: 3; cursor: grab; touch-action: none;
-      display: flex; justify-content: space-between; align-items: flex-start;
-      margin-bottom: 6px;
-    }
-    .qc-head:active { cursor: grabbing; }
-    .qc-handle-pill {
-      display: inline-flex; align-items: center; gap: 3px;
-      padding: 2.5px 7px; border-radius: 99px;
-      background: rgba(8, 22, 34, 0.94);
-      border: 1px solid #38bdf8;
-      box-shadow: 0 0 10px rgba(56, 189, 248, 0.45);
-    }
-    .qc-handle-name {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 7.5px; font-weight: 900; letter-spacing: 0.5px;
-      background: linear-gradient(90deg, #38bdf8, #fbbf24, #4ade80, #38bdf8);
-      background-size: 250% 250%;
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-      animation: shimmerText 3s linear infinite;
-    }
-    .qc-cyan-dot { width: 4.5px; height: 4.5px; border-radius: 50%; background: #38bdf8; box-shadow: 0 0 6px #38bdf8; animation: pulseGlow 0.9s infinite; }
-
-    .qc-title-box { text-align: right; }
-    .qc-core-title {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 7.5px; font-weight: 900; letter-spacing: 0.6px;
-      color: #fbbf24; text-shadow: 0 0 8px rgba(251, 191, 36, 0.7);
-    }
-    .qc-mini-bars { display: flex; flex-direction: column; gap: 1.5px; align-items: flex-end; margin-top: 2px; }
-    .qc-mini-bars i { display: block; height: 1.5px; background: #fbbf24; border-radius: 2px; animation: ledBlink 1.1s infinite; }
-    .qc-mini-bars i:nth-child(1) { width: 20px; }
-    .qc-mini-bars i:nth-child(2) { width: 12px; animation-delay: 0.25s; }
-    .qc-mini-bars i:nth-child(3) { width: 7px; animation-delay: 0.5s; }
-
-    /* Gate Screens */
-    .qc-gate {
-      position: relative; z-index: 3;
-      text-align: center; padding: 12px 5px 6px;
-    }
-    .qc-gate-badge {
-      display: inline-block; padding: 3px 10px; border-radius: 99px;
-      font-size: 8px; font-weight: 900; letter-spacing: 0.7px;
-      background: rgba(239, 68, 68, 0.16);
-      border: 1px solid #ef4444; color: #fca5a5;
+    /* Header */
+    .ai-head {
+      display: flex; align-items: center; justify-content: space-between;
+      cursor: grab; touch-action: none;
       margin-bottom: 8px;
     }
-    .qc-gate-title {
+    .ai-head:active { cursor: grabbing; }
+    .ai-title {
       font-family: 'Orbitron', sans-serif;
-      font-size: 13px; font-weight: 900; letter-spacing: 0.8px;
-      color: #fbbf24; text-shadow: 0 0 10px rgba(251, 191, 36, 0.5);
-      margin-bottom: 5px;
+      font-size: 10.5px; font-weight: 900; letter-spacing: 0.7px;
+      color: #fdba74;
+      text-shadow: 0 0 8px rgba(249,115,22,0.65);
     }
-    .qc-gate-desc {
-      font-size: 8.5px; line-height: 1.45; color: #cbd5e1;
+    .ai-active-pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 2.5px 8px; border-radius: 99px;
+      border: 1px solid #f97316;
+      background: rgba(124, 45, 18, 0.45);
+      font-family: 'Orbitron', sans-serif;
+      font-size: 7.5px; font-weight: 800; color: #fed7aa;
+    }
+    .ai-active-pill i {
+      width: 4.5px; height: 4.5px; border-radius: 50%;
+      background: #fb923c; box-shadow: 0 0 6px #fb923c;
+      animation: blinkDot 1s infinite;
+    }
+
+    /* Brand Bar */
+    .ai-brand-bar {
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 6px 10px; border-radius: 10px;
+      background: rgba(20, 12, 8, 0.85);
+      border: 1px solid rgba(249,115,22,0.35);
       margin-bottom: 10px;
     }
-    .qc-login-link {
-      display: block; margin-top: 8px;
-      font-size: 8px; font-weight: 700; color: #38bdf8;
-      text-decoration: underline; cursor: pointer; background: none; border: none; width: 100%;
+    .ai-brand-text {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 13px; font-weight: 900; letter-spacing: 1px;
+      color: #fbbf24;
+      text-shadow: 0 0 10px rgba(249,115,22,0.65);
     }
-    .qc-input {
-      width: 100%; height: 30px; border-radius: 7px; margin-bottom: 7px;
-      padding: 0 9px; font-size: 9.5px; font-family: inherit;
-      background: rgba(4, 12, 20, 0.92); color: #f8fafc;
-      border: 1px solid rgba(56, 189, 248, 0.45); outline: none;
-    }
-    .qc-input:focus { border-color: #fbbf24; }
-    .qc-hidden { display: none !important; }
 
-    /* Main Panel Stage */
-    .qc-stage {
-      position: relative; z-index: 3; height: 118px;
+    /* Center Stage with Glowing Orange Ring */
+    .ai-stage {
+      position: relative; height: 158px;
+      border-radius: 12px;
+      border: 1px solid rgba(249,115,22,0.28);
+      background: radial-gradient(circle at center, rgba(249,115,22,0.16) 0%, rgba(5,3,2,0.85) 75%);
       display: flex; align-items: center; justify-content: center;
+      margin-bottom: 10px;
+      overflow: hidden;
     }
-    .qc-led-grid { position: absolute; top: 34%; display: grid; grid-template-columns: repeat(4, 2.5px); gap: 2.5px; }
-    .qc-led-grid.left { left: 1px; } .qc-led-grid.right { right: 1px; }
-    .qc-led-grid span { width: 2.5px; height: 2.5px; border-radius: 50%; color: #38bdf8; background: #38bdf8; animation: ledBlink 1s infinite; }
-    .qc-led-grid span:nth-child(2n) { animation-delay: 0.2s; color: #fbbf24; background: #fbbf24; }
-    .qc-led-grid span:nth-child(3n) { animation-delay: 0.45s; color: #4ade80; background: #4ade80; }
-    .qc-led-grid span:nth-child(4n) { animation-delay: 0.7s; color: #f8fafc; background: #f8fafc; }
-
-    .qc-orbit-outer {
-      position: relative; width: 102px; height: 102px;
-      display: flex; align-items: center; justify-content: center;
+    .ai-ring-outer {
+      position: absolute; width: 126px; height: 126px; border-radius: 50%;
+      border: 2.5px dashed rgba(249,115,22,0.65);
+      animation: spinCW 9s linear infinite;
     }
-    .qc-radar-sweep {
-      position: absolute; inset: 3px; border-radius: 50%;
-      background: conic-gradient(from 0deg, transparent 0deg, transparent 270deg, rgba(56, 189, 248, 0.35) 360deg);
-      animation: radarSweep 2.4s linear infinite;
+    .ai-ring-mid {
+      position: absolute; width: 108px; height: 108px; border-radius: 50%;
+      border: 3px solid transparent;
+      border-top-color: #fb923c; border-right-color: #f97316;
+      border-bottom-color: rgba(249,115,22,0.2);
+      animation: spinCCW 2.1s linear infinite;
+      box-shadow: 0 0 16px rgba(249,115,22,0.4);
     }
-    .qc-ring-ticks {
-      position: absolute; inset: 0; border-radius: 50%;
-      border: 1.5px dashed rgba(148, 163, 184, 0.65);
-      animation: spinCW 10s linear infinite;
-    }
-    .qc-ring-gold {
-      position: absolute; inset: 8px; border-radius: 50%;
-      border: 2px solid transparent;
-      border-top-color: #fbbf24; border-right-color: rgba(251,191,36,0.5);
-      border-bottom-color: #38bdf8; border-left-color: rgba(56,189,248,0.45);
-      animation: spinCCW 2.2s linear infinite;
-      box-shadow: 0 0 14px rgba(56, 189, 248, 0.35);
-    }
-    .qc-ring-inner {
-      position: absolute; inset: 15px; border-radius: 50%;
-      border: 1px solid rgba(251, 191, 36, 0.75);
+    .ai-ring-inner {
+      position: absolute; width: 88px; height: 88px; border-radius: 50%;
+      border: 1.5px solid rgba(253,186,116,0.5);
       animation: spinCW 4.2s linear infinite;
     }
-    .qc-ring-dot {
-      position: absolute; top: -3px; left: 50%; transform: translateX(-50%);
-      width: 6px; height: 6px; border-radius: 50%;
-      background: #fbbf24; box-shadow: 0 0 8px #fbbf24;
+    .ai-center-content {
+      position: relative; z-index: 3; text-align: center; padding: 0 8px;
     }
-
-    .qc-ball {
-      position: relative; z-index: 4;
-      width: 56px; height: 56px; border-radius: 50%;
-      background: radial-gradient(circle at 30% 25%, #bbf7d0 0%, #22c55e 38%, #15803d 75%, #052e16 100%);
-      border: 2px solid #86efac;
-      box-shadow: 0 0 20px rgba(34, 197, 94, 0.85), inset 0 -5px 9px rgba(0,0,0,0.45);
-      display: flex; align-items: center; justify-content: center;
-      animation: pulseGlow 1.6s ease-in-out infinite;
-    }
-    .qc-ball.red-ball {
-      background: radial-gradient(circle at 30% 25%, #fecaca 0%, #ef4444 40%, #b91c1c 75%, #450a0a 100%);
-      border-color: #fca5a5;
-      box-shadow: 0 0 20px rgba(239, 68, 68, 0.85), inset 0 -5px 9px rgba(0,0,0,0.45);
-    }
-    .qc-ball-inner {
-      width: 30px; height: 30px; border-radius: 50%;
-      background: radial-gradient(circle at 35% 30%, #ffffff 0%, #e2e8f0 100%);
-      display: flex; align-items: center; justify-content: center;
+    .ai-main-status {
       font-family: 'Orbitron', sans-serif;
-      font-size: 17px; font-weight: 900; color: #0f172a;
-      box-shadow: inset 0 2px 3px rgba(0,0,0,0.25);
+      font-size: 13px; font-weight: 900; letter-spacing: 0.9px;
+      color: #ffffff;
+      text-shadow: 0 0 14px rgba(249,115,22,0.85);
+      margin-bottom: 6px;
     }
-
-    .qc-size-pill {
-      position: absolute; bottom: -1px; left: 50%; transform: translateX(-50%); z-index: 5;
-      padding: 2.5px 14px; border-radius: 99px;
-      background: linear-gradient(180deg, #925b11 0%, #3b2406 100%);
-      border: 1.5px solid #fbbf24;
-      box-shadow: 0 0 10px rgba(251, 191, 36, 0.55);
+    .ai-sub-pill {
+      display: inline-block; padding: 3px 10px; border-radius: 99px;
+      border: 1px solid rgba(249,115,22,0.75);
+      background: rgba(124, 45, 18, 0.55);
       font-family: 'Orbitron', sans-serif;
-      font-size: 9.5px; font-weight: 900; letter-spacing: 0.9px; color: #fef3c7;
+      font-size: 7.5px; font-weight: 800; letter-spacing: 0.8px;
+      color: #fed7aa;
     }
 
-    .qc-telemetry {
-      position: relative; z-index: 3;
-      display: flex; justify-content: space-between; align-items: flex-end;
-      margin: 5px 0 6px; padding-bottom: 5px;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
-      font-size: 7px; line-height: 1.4;
+    /* Live Prediction Mode inside Ring */
+    .ai-pred-num {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 34px; font-weight: 900; line-height: 1;
+      color: #fbbf24;
+      text-shadow: 0 0 18px rgba(249,115,22,0.9);
     }
-    .qc-sys { color: #38bdf8; font-weight: 800; letter-spacing: 0.4px; }
-    .qc-sys-bars i { display: inline-block; width: 9px; height: 2px; background: #38bdf8; margin-right: 2px; animation: ledBlink 0.9s infinite; }
-    .qc-stats { text-align: right; color: #cbd5e1; font-weight: 700; }
-    .qc-stats b { color: #fbbf24; }
-    .qc-hit { color: #4ade80; }
+    .ai-pred-meta {
+      font-size: 8.5px; color: #cbd5e1; margin-top: 6px; letter-spacing: 0.4px;
+    }
+    .ai-hidden { display: none !important; }
 
-    .qc-footer { position: relative; z-index: 3; display: flex; align-items: center; gap: 5px; }
-    .qc-gauge { width: 48px; flex-shrink: 0; text-align: center; animation: gaugePulse 2s infinite; }
-    .qc-arc {
-      width: 42px; height: 21px; margin: 0 auto;
-      border-top-left-radius: 42px; border-top-right-radius: 42px;
-      border: 2.5px solid rgba(255,255,255,0.12);
-      border-bottom: none;
-      border-top-color: #fbbf24; border-right-color: #fbbf24;
-      display: flex; align-items: flex-end; justify-content: center;
+    /* Bottom Buttons */
+    .ai-footer {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
     }
-    .qc-arc b { font-size: 8.5px; color: #fef3c7; line-height: 1; }
-    .qc-gauge span { display: block; font-size: 5.5px; color: #94a3b8; letter-spacing: 0.4px; margin-top: 1.5px; }
-
-    .qc-btn-reset {
-      width: 26px; height: 26px; border-radius: 7px; flex-shrink: 0;
-      background: linear-gradient(180deg, #1e293b, #0f172a);
-      border: 1px solid rgba(148, 163, 184, 0.4);
-      color: #f8fafc; font-size: 11px; cursor: pointer;
-      display: flex; align-items: center; justify-content: center;
+    .ai-btn-orange {
+      height: 36px; border-radius: 99px;
+      border: 1px solid #fdba74;
+      background: linear-gradient(180deg, #fb923c 0%, #ea580c 100%);
+      color: #ffffff;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 9px; font-weight: 900; letter-spacing: 0.7px;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(234,88,12,0.55);
     }
-    .qc-btn-exec {
-      position: relative; overflow: hidden;
-      flex: 1; height: 28px; border-radius: 7px;
-      background: linear-gradient(180deg, #fde047 0%, #f59e0b 65%, #b45309 100%);
-      border: 1px solid #fef08a;
-      color: #1c1203; font-family: 'Orbitron', sans-serif;
-      font-size: 7.5px; font-weight: 900; letter-spacing: 0.5px;
-      cursor: pointer; box-shadow: 0 0 12px rgba(245, 158, 11, 0.55);
+    .ai-btn-orange:disabled {
+      opacity: 0.65; cursor: not-allowed;
+      background: linear-gradient(180deg, #78716c, #44403c);
+      border-color: #a8a29e; box-shadow: none;
     }
-    .qc-btn-exec::after {
-      content: ""; position: absolute; top: 0; left: -60%; width: 40%; height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.65), transparent);
-      transform: skewX(-20deg);
-      animation: execSweep 2.4s infinite;
+    .ai-btn-dark {
+      height: 36px; border-radius: 99px;
+      border: 1px solid rgba(148,163,184,0.35);
+      background: linear-gradient(180deg, #27272a 0%, #09090b 100%);
+      color: #e2e8f0;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 9px; font-weight: 800; letter-spacing: 0.7px;
+      cursor: pointer;
     }
-    .qc-btn-exec:active { transform: scale(0.95); }
-    .qc-btn-exec:disabled {
-      opacity: 0.72; cursor: not-allowed;
-      background: linear-gradient(180deg, #94a3b8, #475569);
-      border-color: #cbd5e1; color: #0f172a; box-shadow: none;
-    }
-    .qc-btn-exec:disabled::after { display: none; }
-    .qc-btn-hide {
-      height: 28px; padding: 0 7px; border-radius: 7px; flex-shrink: 0;
-      background: linear-gradient(180deg, #1e293b, #0f172a);
-      border: 1px solid rgba(148, 163, 184, 0.4);
-      color: #e2e8f0; font-size: 7.5px; font-weight: 800; cursor: pointer;
+    .ai-btn-orange:active, .ai-btn-dark:active { transform: scale(0.96); }
+    .ai-link-small {
+      display: block; width: 100%; text-align: center;
+      background: none; border: none; margin-top: 7px;
+      font-size: 9px; font-weight: 700; color: #fb923c;
+      text-decoration: underline; cursor: pointer;
     }
   </style>
 </head>
 <body>
 
-  <!-- Scrollable Fullscreen Target Site -->
+  <!-- Scrollable Target Site -->
   <div id="frame-wrap">
     <iframe id="site-frame" scrolling="yes" allowfullscreen></iframe>
   </div>
 
-  <!-- Fullscreen Dark Access Denied Overlay -->
-  <div id="denied-screen">
-    <div class="denied-icon">🚫</div>
-    <div class="denied-title">ACCESS DENIED</div>
-    <p class="denied-msg">Old login blocked! Please register a new ID first to unlock Quantum Core.</p>
-    <button class="denied-btn" id="denied-go-reg">GO TO REGISTER</button>
+  <!-- Top Live Win Toast Notification -->
+  <div id="live-toast">
+    <div class="toast-avatar-wrap">
+      <div class="toast-avatar" id="toast-avatar">PD</div>
+      <div class="toast-trophy">🏆</div>
+    </div>
+    <div class="toast-body">
+      <div class="toast-top"><i></i> WIN-GO • LIVE WIN</div>
+      <div class="toast-msg" id="toast-msg">Priya Desai won <span>₹38578</span></div>
+    </div>
+    <div class="toast-time">now</div>
   </div>
 
-  <!-- FULLSCREEN STARTUP BOOT ANIMATION -->
-  <div id="boot-overlay">
-    <div class="boot-card">
-      <div class="boot-top">● SECURE BOOT PROTOCOL</div>
-      <div class="boot-logo-wrap">
-        <div class="boot-ring"></div>
-        <div class="boot-ring-2"></div>
-        <img id="boot-logo-img" class="boot-logo-img" alt="Logo" />
-      </div>
-      <div class="boot-h" id="boot-title">ALPHA PANEL 2.0</div>
-      <div class="boot-sub">INITIALIZING SECURE INTERFACE</div>
-      <div class="stat-strip">
-        <div class="s-box"><span>CPU</span><b id="st-cpu">48%</b></div>
-        <div class="s-box"><span>THREADS</span><b>12</b></div>
-        <div class="s-box"><span>SIGNAL</span><b>LOCK</b></div>
-        <div class="s-box"><span>CORE</span><b>BOOT</b></div>
-      </div>
-      <div class="terminal" id="boot-log"></div>
-      <div class="prog-head">
-        <span id="prog-label">INITIALIZING CORE</span>
-        <span id="prog-pct">0%</span>
-      </div>
-      <div class="prog-track"><div class="prog-fill" id="prog-fill"></div></div>
-      <div class="steps-row">
-        <div class="st-chip" id="sc-1">01<br>SYS</div>
-        <div class="st-chip" id="sc-2">02<br>CORE</div>
-        <div class="st-chip" id="sc-3">03<br>VRFY</div>
-        <div class="st-chip" id="sc-4">04<br>RDY</div>
-      </div>
+  <!-- Fullscreen Red Auth Required Screen -->
+  <div id="auth-screen">
+    <div class="auth-card">
+      <div class="auth-icon">⚠</div>
+      <div class="auth-title">AUTH REQUIRED</div>
+      <p class="auth-desc">A new account registration is mandatory to execute bypass protocol.</p>
+      <button class="auth-btn" id="auth-create-btn">CREATE ACCOUNT</button>
     </div>
   </div>
 
@@ -523,101 +381,52 @@
     <img id="btn-logo-img" alt="Logo" />
   </button>
 
-  <!-- QUANTUM CORE PANEL -->
-  <div id="qc-panel">
-    <div class="qc-tab-t"></div><div class="qc-tab-b"></div>
-    <div class="qc-tab-l"></div><div class="qc-tab-r"></div>
-
-    <div class="qc-inner">
-      <div class="qc-scanline"></div>
-      <div class="qc-scanline-2"></div>
-      <div class="qc-pt p1"></div><div class="qc-pt p2"></div>
-      <div class="qc-pt p3"></div><div class="qc-pt p4"></div>
-      <div class="rivet r-tl"></div><div class="rivet r-tr"></div>
-      <div class="rivet r-bl"></div><div class="rivet r-br"></div>
-
-      <div class="qc-head" id="qc-drag-handle">
-        <div class="qc-handle-pill">
-          <i class="qc-cyan-dot"></i>
-          <span class="qc-handle-name" id="qc-handle-text">TEAM ALPHA</span>
-        </div>
-        <div class="qc-title-box">
-          <div class="qc-core-title">QUANTUM CORE</div>
-          <div class="qc-mini-bars"><i></i><i></i><i></i></div>
-        </div>
+  <!-- Orange/Black Metallic AI Admin Panel -->
+  <div id="ai-panel" class="show">
+    <div class="ai-inner">
+      <div class="ai-head" id="ai-drag-handle">
+        <div class="ai-title">AI ADMIN PANEL</div>
+        <div class="ai-active-pill"><i></i> ACTIVE</div>
       </div>
 
-      <!-- STEP 1: REGISTER FIRST -->
-      <div id="qc-step-register" class="qc-gate">
-        <div class="qc-gate-badge">🔒 STEP 1 OF 2</div>
-        <div class="qc-gate-title">REGISTER FIRST</div>
-        <p class="qc-gate-desc">Pehle apni nayi ID register karein tabhi signal unlock hoga.</p>
-        <button class="qc-btn-exec" id="qc-btn-reg-done" style="width:100%;">I HAVE REGISTERED »</button>
-        <button class="qc-login-link" id="qc-open-login">Already have an account? Login</button>
+      <div class="ai-brand-bar">
+        <div class="ai-brand-text">6E.CLUB</div>
       </div>
 
-      <!-- CUSTOM LOGIN (Phone OK, Password -> FULLSCREEN ACCESS DENIED) -->
-      <div id="qc-step-login" class="qc-gate qc-hidden">
-        <div class="qc-gate-badge">🛡️ SECURE LOGIN</div>
-        <div class="qc-gate-title">ACCOUNT LOGIN</div>
-        <input type="tel" class="qc-input" id="qc-login-phone" placeholder="+91 Enter phone number" />
-        <input type="password" class="qc-input" id="qc-login-pass" placeholder="Enter password" />
-        <button class="qc-btn-exec" id="qc-btn-back-reg" style="width:100%;">« GO TO REGISTER</button>
-      </div>
+      <div class="ai-stage">
+        <div class="ai-ring-outer"></div>
+        <div class="ai-ring-mid"></div>
+        <div class="ai-ring-inner"></div>
 
-      <!-- STEP 2: ADD FUND ₹300 -->
-      <div id="qc-step-fund" class="qc-gate qc-hidden">
-        <div class="qc-gate-badge" style="border-color:#fbbf24;color:#fde68a;background:rgba(251,191,36,0.14);">⚡ STEP 2 OF 2</div>
-        <div class="qc-gate-title">ADD FUND ₹300</div>
-        <p class="qc-gate-desc">Panel activate karne ke liye apni ID mein ₹300 deposit karein.</p>
-        <button class="qc-btn-exec" id="qc-btn-fund-done" style="width:100%;">I ADDED ₹300 »</button>
-      </div>
-
-      <!-- STEP 3: UNLOCKED LIVE PANEL -->
-      <div id="qc-step-live" class="qc-hidden">
-        <div class="qc-stage" id="qc-stage">
-          <div class="qc-led-grid left"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-          <div class="qc-led-grid right"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-
-          <div class="qc-orbit-outer">
-            <div class="qc-radar-sweep"></div>
-            <div class="qc-ring-ticks"></div>
-            <div class="qc-ring-gold"><i class="qc-ring-dot"></i></div>
-            <div class="qc-ring-inner"></div>
-            <div class="qc-ball" id="qc-ball">
-              <div class="qc-ball-inner" id="qc-ball-num">9</div>
-            </div>
-          </div>
-
-          <div class="qc-size-pill" id="qc-size-text">BIG</div>
+        <!-- Locked View -->
+        <div id="view-locked" class="ai-center-content">
+          <div class="ai-main-status">REGISTER FIRST</div>
+          <div class="ai-sub-pill">ACCESS LOCKED</div>
         </div>
 
-        <div class="qc-telemetry">
-          <div class="qc-sys">
-            SYS.OPT // 01
-            <div class="qc-sys-bars"><i></i><i></i><i></i></div>
-          </div>
-          <div class="qc-stats">
-            <div>NODE: <b id="qc-node">0.9714</b></div>
-            <div>P: <b id="qc-prd">10738</b></div>
-            <div class="qc-hit">● STATUS: <span id="qc-status">HIT</span></div>
-          </div>
-        </div>
-
-        <div class="qc-footer">
-          <div class="qc-gauge">
-            <div class="qc-arc"><b id="qc-load">100%</b></div>
-            <span>CORE LOAD</span>
-          </div>
-          <button class="qc-btn-reset" id="qc-reset-btn" title="Sync">↻</button>
-          <button class="qc-btn-exec" id="qc-exec-btn">EXECUTE</button>
-          <button class="qc-btn-hide" id="qc-hide-btn">HIDE ⌄</button>
+        <!-- Live Signal View -->
+        <div id="view-live" class="ai-center-content ai-hidden">
+          <div class="ai-pred-num" id="pred-num">9</div>
+          <div class="ai-sub-pill" id="pred-size">BIG</div>
+          <div class="ai-pred-meta">PERIOD: <b id="pred-period" style="color:#fdba74;">10738</b></div>
         </div>
       </div>
 
-      <!-- Compact Hide Bar for Gate Steps -->
-      <div id="qc-gate-footer" style="margin-top:6px;display:flex;justify-content:center;">
-        <button class="qc-btn-hide" id="qc-gate-hide-btn" style="width:100%;">HIDE ⌄</button>
+      <!-- Locked Footer -->
+      <div id="footer-locked">
+        <div class="ai-footer">
+          <button class="ai-btn-orange" id="btn-register">REGISTER</button>
+          <button class="ai-btn-dark" id="btn-min-1">MINIMIZE</button>
+        </div>
+        <button class="ai-link-small" id="btn-already-login">Already registered? Unlock</button>
+      </div>
+
+      <!-- Live Footer -->
+      <div id="footer-live" class="ai-hidden">
+        <div class="ai-footer">
+          <button class="ai-btn-orange" id="btn-execute">ANALYZE</button>
+          <button class="ai-btn-dark" id="btn-min-2">MINIMIZE</button>
+        </div>
       </div>
     </div>
   </div>
@@ -625,270 +434,162 @@
   <script>
     const TARGET_SITE = "https://6eclubj6a.com/register?inviteCode=JU73AMN&from=web";
     const LOGO_URL = "logo.jpg";
-    const BOOT_TITLE = "ALPHA PANEL 2.0";
-    const TOOL_NAME = "TEAM ALPHA";
     const BASE_PERIOD = 10738;
     const BASE_TIME_ISO = "2027-01-01T17:47:00+05:30";
 
     (function() {
       document.getElementById("site-frame").src = TARGET_SITE;
       document.getElementById("btn-logo-img").src = LOGO_URL;
-      document.getElementById("boot-logo-img").src = LOGO_URL;
-      document.getElementById("boot-title").textContent = BOOT_TITLE;
-      document.getElementById("qc-handle-text").textContent = TOOL_NAME;
 
-      // 1. STARTUP BOOT ANIMATION
-      const bootOverlay = document.getElementById("boot-overlay");
-      const bootLog = document.getElementById("boot-log");
-      const progFill = document.getElementById("prog-fill");
-      const progPct = document.getElementById("prog-pct");
-      const progLabel = document.getElementById("prog-label");
-      const stCpu = document.getElementById("st-cpu");
-      const logs = [
-        "> Initializing secure kernel...",
-        "> Loading " + BOOT_TITLE + " modules...",
-        "> Synchronizing encrypted core...",
-        "> Verifying system integrity...",
-        "> Establishing live signal...",
-        "> " + BOOT_TITLE + " // READY"
+      // 1. LIVE WIN TOAST ROTATION
+      const toast = document.getElementById("live-toast");
+      const toastMsg = document.getElementById("toast-msg");
+      const toastAvatar = document.getElementById("toast-avatar");
+      const winners = [
+        ["Priya Desai", "PD", 38578],
+        ["Karan Malhotra", "KM", 18266],
+        ["Rahul Verma", "RV", 24910],
+        ["Sneha Patel", "SP", 15430],
+        ["Amit Sharma", "AS", 42150],
+        ["Neha Singh", "NS", 19840]
       ];
-      let pct = 0, logIdx = 0;
-      const bootTimer = setInterval(() => {
-        pct = Math.min(100, pct + 5);
-        progFill.style.width = pct + "%";
-        progPct.textContent = pct + "%";
-        stCpu.textContent = (40 + Math.floor(Math.random() * 25)) + "%";
-        if (pct >= 10) document.getElementById("sc-1").classList.add("active");
-        if (pct >= 35) { document.getElementById("sc-2").classList.add("active"); progLabel.textContent = "LOADING MODULES"; }
-        if (pct >= 65) { document.getElementById("sc-3").classList.add("active"); progLabel.textContent = "VERIFYING SYSTEM"; }
-        if (pct >= 95) { document.getElementById("sc-4").classList.add("active"); progLabel.textContent = "SYSTEM READY"; }
-        if (logIdx < logs.length && pct >= (logIdx + 1) * 16) {
-          const line = document.createElement("div");
-          line.className = logIdx === logs.length - 1 ? "ok" : "";
-          line.textContent = logs[logIdx++];
-          bootLog.appendChild(line);
-        }
-        if (pct >= 100) {
-          clearInterval(bootTimer);
-          setTimeout(() => bootOverlay.classList.add("done"), 350);
-        }
-      }, 110);
-
-      // 2. STEP GATE STATE + FULLSCREEN ACCESS DENIED
-      const stepReg = document.getElementById("qc-step-register");
-      const stepLogin = document.getElementById("qc-step-login");
-      const stepFund = document.getElementById("qc-step-fund");
-      const stepLive = document.getElementById("qc-step-live");
-      const gateFooter = document.getElementById("qc-gate-footer");
-      const loginPass = document.getElementById("qc-login-pass");
-      const deniedScreen = document.getElementById("denied-screen");
-
-      let currentStep = localStorage.getItem("qc_gate_step") || "register";
-      function renderStep() {
-        stepReg.classList.toggle("qc-hidden", currentStep !== "register");
-        stepLogin.classList.toggle("qc-hidden", currentStep !== "login");
-        stepFund.classList.toggle("qc-hidden", currentStep !== "fund");
-        stepLive.classList.toggle("qc-hidden", currentStep !== "live");
-        gateFooter.classList.toggle("qc-hidden", currentStep === "live");
+      let wIdx = 0;
+      function showNextToast() {
+        const [name, init, amt] = winners[wIdx % winners.length];
+        wIdx++;
+        toastAvatar.textContent = init;
+        toastMsg.innerHTML = name + " won <span>₹" + amt + "</span>";
+        toast.classList.remove("show");
+        void toast.offsetWidth;
+        toast.classList.add("show");
       }
-      renderStep();
+      setTimeout(showNextToast, 1200);
+      setInterval(showNextToast, 7000);
 
-      document.getElementById("qc-btn-reg-done").addEventListener("click", () => {
-        currentStep = "fund";
-        localStorage.setItem("qc_gate_step", currentStep);
-        renderStep();
-      });
-      document.getElementById("qc-open-login").addEventListener("click", () => {
-        loginPass.value = "";
-        currentStep = "login";
-        renderStep();
-      });
-      document.getElementById("qc-btn-back-reg").addEventListener("click", () => {
-        currentStep = "register";
-        renderStep();
-      });
-      loginPass.addEventListener("input", () => {
-        if (loginPass.value.length > 0) {
-          loginPass.value = "";
-          deniedScreen.classList.add("show");
-        }
-      });
-      document.getElementById("denied-go-reg").addEventListener("click", () => {
-        deniedScreen.classList.remove("show");
-        currentStep = "register";
-        renderStep();
-      });
-      document.getElementById("qc-btn-fund-done").addEventListener("click", () => {
-        currentStep = "live";
-        localStorage.setItem("qc_gate_step", currentStep);
-        renderStep();
-        triggerStarBurst();
-      });
-
-      // 3. STAR BURST EFFECT ON ANALYZE
-      const stageEl = document.getElementById("qc-stage");
-      function triggerStarBurst() {
-        const stars = ["⭐", "✨", "✦", "★"];
-        for (let i = 0; i < 12; i++) {
-          const s = document.createElement("span");
-          s.className = "star-burst";
-          s.textContent = stars[i % stars.length];
-          const angle = (Math.PI * 2 * i) / 12;
-          const dist = 46 + Math.random() * 28;
-          s.style.setProperty("--tx", (Math.cos(angle) * dist) + "px");
-          s.style.setProperty("--ty", (Math.sin(angle) * dist) + "px");
-          s.style.color = i % 2 === 0 ? "#fbbf24" : "#38bdf8";
-          stageEl.appendChild(s);
-          setTimeout(() => s.remove(), 860);
-        }
-      }
-
-      // 4. BUBBLE TRAIL ON DRAG
-      let lastBubbleTime = 0;
-      function spawnBubble(x, y) {
-        const now = Date.now();
-        if (now - lastBubbleTime < 28) return;
-        lastBubbleTime = now;
-        const b = document.createElement("div");
-        b.className = "drag-bubble";
-        const size = 6 + Math.random() * 10;
-        b.style.width = size + "px";
-        b.style.height = size + "px";
-        b.style.left = x + "px";
-        b.style.top = y + "px";
-        b.style.background = Math.random() > 0.5
-          ? "radial-gradient(circle, rgba(56,189,248,0.9), rgba(56,189,248,0.1))"
-          : "radial-gradient(circle, rgba(251,191,36,0.9), rgba(251,191,36,0.1))";
-        b.style.boxShadow = "0 0 8px rgba(56,189,248,0.6)";
-        document.body.appendChild(b);
-        setTimeout(() => b.remove(), 660);
-      }
-
-      // 5. QUANTUM CORE LOGIC + 1-MINUTE LOCK
+      // 2. PANEL & AUTH SCREEN STATE
       const btn = document.getElementById("alpha-net-btn");
-      const panel = document.getElementById("qc-panel");
-      const dragHandle = document.getElementById("qc-drag-handle");
-      const execBtn = document.getElementById("qc-exec-btn");
-      const resetBtn = document.getElementById("qc-reset-btn");
-      const hideBtn = document.getElementById("qc-hide-btn");
-      const gateHideBtn = document.getElementById("qc-gate-hide-btn");
+      const panel = document.getElementById("ai-panel");
+      const authScreen = document.getElementById("auth-screen");
+      const viewLocked = document.getElementById("view-locked");
+      const viewLive = document.getElementById("view-live");
+      const footerLocked = document.getElementById("footer-locked");
+      const footerLive = document.getElementById("footer-live");
 
-      const ball = document.getElementById("qc-ball");
-      const ballNum = document.getElementById("qc-ball-num");
-      const sizeText = document.getElementById("qc-size-text");
-      const prdEl = document.getElementById("qc-prd");
-      const nodeEl = document.getElementById("qc-node");
-      const loadEl = document.getElementById("qc-load");
-      const statusEl = document.getElementById("qc-status");
+      let unlocked = localStorage.getItem("ai_panel_unlocked") === "1";
+      function renderState() {
+        viewLocked.classList.toggle("ai-hidden", unlocked);
+        footerLocked.classList.toggle("ai-hidden", unlocked);
+        viewLive.classList.toggle("ai-hidden", !unlocked);
+        footerLive.classList.toggle("ai-hidden", !unlocked);
+      }
+      renderState();
 
+      // REGISTER click -> show AUTH REQUIRED red alert
+      document.getElementById("btn-register").addEventListener("click", () => {
+        authScreen.classList.add("show");
+      });
+      // CREATE ACCOUNT click -> close alert & reload Register URL
+      document.getElementById("auth-create-btn").addEventListener("click", () => {
+        authScreen.classList.remove("show");
+        document.getElementById("site-frame").src = TARGET_SITE;
+      });
+      // Manual unlock after registering
+      document.getElementById("btn-already-login").addEventListener("click", () => {
+        unlocked = true;
+        localStorage.setItem("ai_panel_unlocked", "1");
+        renderState();
+      });
+
+      // 3. PERIOD + 1-MIN LOCK
+      const predNum = document.getElementById("pred-num");
+      const predSize = document.getElementById("pred-size");
+      const predPeriod = document.getElementById("pred-period");
+      const execBtn = document.getElementById("btn-execute");
       const baseMs = new Date(BASE_TIME_ISO).getTime();
-      let lastExecPeriod = null;
+      let lastPeriod = null;
 
-      function getCurrentPeriod() {
+      function getPeriod() {
         return BASE_PERIOD + Math.floor((Date.now() - baseMs) / 60000);
       }
-
-      function updateClockAndLock() {
-        const currentPeriod = getCurrentPeriod();
-        prdEl.textContent = currentPeriod;
-        if (Math.random() > 0.55) {
-          nodeEl.textContent = (0.94 + Math.random() * 0.059).toFixed(4);
-        }
-        if (lastExecPeriod === currentPeriod) {
-          const secsLeft = 60 - new Date().getSeconds();
+      function updateLock() {
+        const p = getPeriod();
+        predPeriod.textContent = p;
+        if (lastPeriod === p) {
+          const left = 60 - new Date().getSeconds();
           execBtn.disabled = true;
-          execBtn.textContent = "WAIT " + secsLeft + "S";
-          statusEl.textContent = "LOCKED";
+          execBtn.textContent = "WAIT " + left + "S";
         } else {
           execBtn.disabled = false;
-          execBtn.textContent = "EXECUTE";
-          statusEl.textContent = "HIT";
+          execBtn.textContent = "ANALYZE";
         }
       }
-
-      updateClockAndLock();
-      setInterval(updateClockAndLock, 1000);
+      updateLock();
+      setInterval(updateLock, 1000);
 
       execBtn.addEventListener("click", () => {
-        const currentPeriod = getCurrentPeriod();
-        if (lastExecPeriod === currentPeriod) return;
-        lastExecPeriod = currentPeriod;
-
-        let ticks = 0;
+        const p = getPeriod();
+        if (lastPeriod === p) return;
+        lastPeriod = p;
+        let t = 0;
         const spin = setInterval(() => {
-          ticks++;
-          ballNum.textContent = Math.floor(Math.random() * 10);
-          loadEl.textContent = (55 + Math.floor(Math.random() * 45)) + "%";
-          if (ticks >= 10) {
+          t++;
+          predNum.textContent = Math.floor(Math.random() * 10);
+          if (t >= 10) {
             clearInterval(spin);
-            const num = Math.floor(Math.random() * 10);
-            ballNum.textContent = num;
-            sizeText.textContent = num >= 5 ? "BIG" : "SMALL";
-            ball.classList.toggle("red-ball", num % 2 === 0);
-            loadEl.textContent = "100%";
-            nodeEl.textContent = (0.95 + Math.random() * 0.049).toFixed(4);
-            triggerStarBurst();
-            updateClockAndLock();
+            const n = Math.floor(Math.random() * 10);
+            predNum.textContent = n;
+            predSize.textContent = n >= 5 ? "BIG" : "SMALL";
+            updateLock();
           }
         }, 65);
       });
 
-      resetBtn.addEventListener("click", () => {
-        nodeEl.textContent = (0.95 + Math.random() * 0.049).toFixed(4);
-        updateClockAndLock();
-      });
-
+      // 4. OPEN / MINIMIZE
       function openPanel() {
         btn.classList.add("hide-icon");
         panel.classList.add("show");
-        updateClockAndLock();
+        updateLock();
       }
       function hidePanel() {
         panel.classList.remove("show");
         btn.classList.remove("hide-icon");
       }
-      hideBtn.addEventListener("click", hidePanel);
-      gateHideBtn.addEventListener("click", hidePanel);
+      document.getElementById("btn-min-1").addEventListener("click", hidePanel);
+      document.getElementById("btn-min-2").addEventListener("click", hidePanel);
 
+      // 5. DRAGGABLE LOGO & PANEL
       function makeDraggable(target, handle, onTap) {
-        let isDragging = false, moved = false;
-        let startX = 0, startY = 0, origLeft = 0, origTop = 0;
-
+        let down = false, moved = false, sx = 0, sy = 0, ol = 0, ot = 0;
         handle.addEventListener("pointerdown", (e) => {
-          isDragging = true; moved = false;
-          const rect = target.getBoundingClientRect();
-          target.style.left = rect.left + "px";
-          target.style.top = rect.top + "px";
+          down = true; moved = false;
+          const r = target.getBoundingClientRect();
+          target.style.left = r.left + "px";
+          target.style.top = r.top + "px";
           target.style.right = "auto";
           target.style.bottom = "auto";
           target.style.transform = "none";
-          startX = e.clientX; startY = e.clientY;
-          origLeft = rect.left; origTop = rect.top;
+          sx = e.clientX; sy = e.clientY;
+          ol = r.left; ot = r.top;
           handle.setPointerCapture(e.pointerId);
         });
-
         handle.addEventListener("pointermove", (e) => {
-          if (!isDragging) return;
-          const dx = e.clientX - startX;
-          const dy = e.clientY - startY;
+          if (!down) return;
+          const dx = e.clientX - sx, dy = e.clientY - sy;
           if (Math.abs(dx) > 4 || Math.abs(dy) > 4) moved = true;
-          spawnBubble(e.clientX, e.clientY);
           const maxX = window.innerWidth - target.offsetWidth - 6;
           const maxY = window.innerHeight - target.offsetHeight - 6;
-          target.style.left = Math.max(6, Math.min(origLeft + dx, maxX)) + "px";
-          target.style.top = Math.max(6, Math.min(origTop + dy, maxY)) + "px";
+          target.style.left = Math.max(6, Math.min(ol + dx, maxX)) + "px";
+          target.style.top = Math.max(6, Math.min(ot + dy, maxY)) + "px";
         });
-
         handle.addEventListener("pointerup", (e) => {
-          if (!isDragging) return;
-          isDragging = false;
+          if (!down) return;
+          down = false;
           handle.releasePointerCapture(e.pointerId);
           if (!moved && typeof onTap === "function") onTap();
         });
       }
-
       makeDraggable(btn, btn, openPanel);
-      makeDraggable(panel, dragHandle);
+      makeDraggable(panel, document.getElementById("ai-drag-handle"));
     })();
   </script>
 </body>
