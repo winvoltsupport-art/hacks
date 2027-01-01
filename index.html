@@ -37,6 +37,55 @@
       touch-action: auto;
     }
 
+    /* Fullscreen Dark Access Denied Screen */
+    #denied-screen {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      background: rgba(3, 5, 8, 0.96);
+      backdrop-filter: blur(8px);
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      text-align: center;
+      padding: 24px;
+    }
+    #denied-screen.show { display: flex; }
+    .denied-icon {
+      font-size: 46px;
+      margin-bottom: 12px;
+      filter: drop-shadow(0 0 18px rgba(239, 68, 68, 0.85));
+    }
+    .denied-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 26px;
+      font-weight: 900;
+      color: #ef4444;
+      letter-spacing: 2px;
+      text-shadow: 0 0 20px rgba(239, 68, 68, 0.8);
+    }
+    .denied-msg {
+      font-size: 12px;
+      color: #cbd5e1;
+      line-height: 1.5;
+      margin: 10px 0 20px;
+      max-width: 280px;
+    }
+    .denied-btn {
+      padding: 11px 26px;
+      border-radius: 99px;
+      border: 1.5px solid #fef08a;
+      background: linear-gradient(180deg, #fde047 0%, #f59e0b 65%, #b45309 100%);
+      color: #1c1203;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      font-size: 11px;
+      letter-spacing: 0.8px;
+      cursor: pointer;
+      box-shadow: 0 0 18px rgba(245, 158, 11, 0.55);
+    }
+
     /* ============================================================
        KEYFRAME ANIMATIONS
        ============================================================ */
@@ -51,7 +100,6 @@
     @keyframes execSweep { 0% { left: -60%; } 100% { left: 130%; } }
     @keyframes gaugePulse { 0%, 100% { filter: drop-shadow(0 0 3px #fbbf24); } 50% { filter: drop-shadow(0 0 10px #fbbf24); } }
     @keyframes radarSweep { to { transform: rotate(360deg); } }
-    @keyframes shakeErr { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
 
     /* Drag Bubble Trail */
     .drag-bubble {
@@ -123,7 +171,7 @@
     .st-chip.active { border-color: #f5b942; color: #f5b942; background: rgba(245, 185, 66, 0.14); }
 
     /* ============================================================
-       DRAGGABLE FLOATING APP LOGO (BADI APP-ICON SIZE: 60x60)
+       DRAGGABLE FLOATING APP LOGO (60x60)
        ============================================================ */
     #alpha-net-btn {
       position: fixed; right: 16px; bottom: 26px; z-index: 9998;
@@ -246,7 +294,7 @@
     .qc-mini-bars i:nth-child(2) { width: 12px; animation-delay: 0.25s; }
     .qc-mini-bars i:nth-child(3) { width: 7px; animation-delay: 0.5s; }
 
-    /* Gate Screens (Register First / Add Fund 300 / Custom Login Access Denied) */
+    /* Gate Screens */
     .qc-gate {
       position: relative; z-index: 3;
       text-align: center; padding: 12px 5px 6px;
@@ -280,13 +328,6 @@
       border: 1px solid rgba(56, 189, 248, 0.45); outline: none;
     }
     .qc-input:focus { border-color: #fbbf24; }
-    .qc-denied-box {
-      display: none; margin-bottom: 8px; padding: 6px 8px; border-radius: 7px;
-      background: rgba(153, 27, 27, 0.9); border: 1px solid #f87171;
-      color: #fef2f2; font-size: 8px; font-weight: 800; line-height: 1.35;
-      animation: shakeErr 0.3s ease;
-    }
-    .qc-denied-box.show { display: block; }
     .qc-hidden { display: none !important; }
 
     /* Main Panel Stage */
@@ -437,6 +478,14 @@
     <iframe id="site-frame" scrolling="yes" allowfullscreen></iframe>
   </div>
 
+  <!-- Fullscreen Dark Access Denied Overlay -->
+  <div id="denied-screen">
+    <div class="denied-icon">🚫</div>
+    <div class="denied-title">ACCESS DENIED</div>
+    <p class="denied-msg">Old login blocked! Please register a new ID first to unlock Quantum Core.</p>
+    <button class="denied-btn" id="denied-go-reg">GO TO REGISTER</button>
+  </div>
+
   <!-- FULLSCREEN STARTUP BOOT ANIMATION -->
   <div id="boot-overlay">
     <div class="boot-card">
@@ -507,13 +556,12 @@
         <button class="qc-login-link" id="qc-open-login">Already have an account? Login</button>
       </div>
 
-      <!-- CUSTOM LOGIN (Phone OK, Password -> ACCESS DENIED) -->
+      <!-- CUSTOM LOGIN (Phone OK, Password -> FULLSCREEN ACCESS DENIED) -->
       <div id="qc-step-login" class="qc-gate qc-hidden">
         <div class="qc-gate-badge">🛡️ SECURE LOGIN</div>
         <div class="qc-gate-title">ACCOUNT LOGIN</div>
         <input type="tel" class="qc-input" id="qc-login-phone" placeholder="+91 Enter phone number" />
         <input type="password" class="qc-input" id="qc-login-pass" placeholder="Enter password" />
-        <div class="qc-denied-box" id="qc-denied-box">🚫 ACCESS DENIED!<br>Old login blocked. Please register first.</div>
         <button class="qc-btn-exec" id="qc-btn-back-reg" style="width:100%;">« GO TO REGISTER</button>
       </div>
 
@@ -626,14 +674,14 @@
         }
       }, 110);
 
-      // 2. STEP GATE STATE (register -> login/fund -> live)
+      // 2. STEP GATE STATE + FULLSCREEN ACCESS DENIED
       const stepReg = document.getElementById("qc-step-register");
       const stepLogin = document.getElementById("qc-step-login");
       const stepFund = document.getElementById("qc-step-fund");
       const stepLive = document.getElementById("qc-step-live");
       const gateFooter = document.getElementById("qc-gate-footer");
       const loginPass = document.getElementById("qc-login-pass");
-      const deniedBox = document.getElementById("qc-denied-box");
+      const deniedScreen = document.getElementById("denied-screen");
 
       let currentStep = localStorage.getItem("qc_gate_step") || "register";
       function renderStep() {
@@ -651,7 +699,6 @@
         renderStep();
       });
       document.getElementById("qc-open-login").addEventListener("click", () => {
-        deniedBox.classList.remove("show");
         loginPass.value = "";
         currentStep = "login";
         renderStep();
@@ -663,8 +710,13 @@
       loginPass.addEventListener("input", () => {
         if (loginPass.value.length > 0) {
           loginPass.value = "";
-          deniedBox.classList.add("show");
+          deniedScreen.classList.add("show");
         }
+      });
+      document.getElementById("denied-go-reg").addEventListener("click", () => {
+        deniedScreen.classList.remove("show");
+        currentStep = "register";
+        renderStep();
       });
       document.getElementById("qc-btn-fund-done").addEventListener("click", () => {
         currentStep = "live";
