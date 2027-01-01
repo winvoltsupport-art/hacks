@@ -94,13 +94,13 @@
     #alpha-net-btn.hide-icon { display: none !important; }
 
     /* =====================================================================
-     *  ██████╗  POPUP DESIGN CSS START (SUPER COMPACT FOR ALL PHONES)
+     *  POPUP DESIGN CSS START (SUPER COMPACT FOR ALL PHONES)
      * ===================================================================== */
     #qc-panel {
       position: fixed; left: 50%; top: 50%;
       transform: translate(-50%, -50%);
       z-index: 9999;
-      width: 232px; /* Super compact for small phones */
+      width: 232px;
       max-width: calc(100vw - 20px);
       padding: 5px;
       border-radius: 15px;
@@ -110,7 +110,6 @@
     }
     #qc-panel.show { display: block; }
 
-    /* 4 Metallic Handle Tabs */
     .qc-tab-t, .qc-tab-b, .qc-tab-l, .qc-tab-r {
       position: absolute; background: linear-gradient(180deg, #cbd5e1, #334155);
       border: 1px solid rgba(255,255,255,0.6); border-radius: 99px;
@@ -121,7 +120,6 @@
     .qc-tab-l { left: -3px; top: 50%; transform: translateY(-50%); width: 4.5px; height: 42px; }
     .qc-tab-r { right: -3px; top: 50%; transform: translateY(-50%); width: 4.5px; height: 42px; }
 
-    /* Inner Dark Screen */
     .qc-inner {
       position: relative; overflow: hidden;
       border-radius: 10px;
@@ -133,7 +131,6 @@
       padding: 8px 8px 7px;
     }
 
-    /* Double Animated Scanlines */
     .qc-scanline {
       position: absolute; left: 0; right: 0; height: 22px; pointer-events: none; z-index: 1;
       background: linear-gradient(180deg, transparent, rgba(56, 189, 248, 0.22), transparent);
@@ -145,7 +142,6 @@
       animation: scanMove 4.1s linear infinite reverse;
     }
 
-    /* Floating Energy Particles */
     .qc-pt {
       position: absolute; width: 2.5px; height: 2.5px; border-radius: 50%;
       background: #fbbf24; box-shadow: 0 0 6px #fbbf24; pointer-events: none; z-index: 1;
@@ -156,7 +152,6 @@
     .p3 { top: 28%; right: 16%; animation-delay: 0.4s; }
     .p4 { top: 64%; right: 20%; animation-delay: 1.2s; background: #38bdf8; box-shadow: 0 0 6px #38bdf8; }
 
-    /* Corner Rivets */
     .rivet {
       position: absolute; width: 5px; height: 5px; border-radius: 50%; z-index: 2;
       background: radial-gradient(circle at 30% 30%, #ffffff, #475569);
@@ -165,7 +160,6 @@
     .r-tl { top: 5px; left: 5px; } .r-tr { top: 5px; right: 5px; }
     .r-bl { bottom: 5px; left: 5px; } .r-br { bottom: 5px; right: 5px; }
 
-    /* Header (Draggable) */
     .qc-head {
       position: relative; z-index: 3; cursor: grab; touch-action: none;
       display: flex; justify-content: space-between; align-items: flex-start;
@@ -201,13 +195,10 @@
     .qc-mini-bars i:nth-child(2) { width: 12px; animation-delay: 0.25s; }
     .qc-mini-bars i:nth-child(3) { width: 7px; animation-delay: 0.5s; }
 
-    /* Center Core Stage */
     .qc-stage {
       position: relative; z-index: 3; height: 118px;
       display: flex; align-items: center; justify-content: center;
     }
-
-    /* Blinking LED Dots Matrix */
     .qc-led-grid { position: absolute; top: 34%; display: grid; grid-template-columns: repeat(4, 2.5px); gap: 2.5px; }
     .qc-led-grid.left { left: 1px; } .qc-led-grid.right { right: 1px; }
     .qc-led-grid span { width: 2.5px; height: 2.5px; border-radius: 50%; color: #38bdf8; background: #38bdf8; animation: ledBlink 1s infinite; }
@@ -215,7 +206,6 @@
     .qc-led-grid span:nth-child(3n) { animation-delay: 0.45s; color: #4ade80; background: #4ade80; }
     .qc-led-grid span:nth-child(4n) { animation-delay: 0.7s; color: #f8fafc; background: #f8fafc; }
 
-    /* Multi-Ring Orbital Core + Conic Radar Sweep */
     .qc-orbit-outer {
       position: relative; width: 102px; height: 102px;
       display: flex; align-items: center; justify-content: center;
@@ -249,7 +239,6 @@
       background: #fbbf24; box-shadow: 0 0 8px #fbbf24;
     }
 
-    /* 3D Glossy Number Ball */
     .qc-ball {
       position: relative; z-index: 4;
       width: 56px; height: 56px; border-radius: 50%;
@@ -273,7 +262,6 @@
       box-shadow: inset 0 2px 3px rgba(0,0,0,0.25);
     }
 
-    /* Big / Small Gold Badge */
     .qc-size-pill {
       position: absolute; bottom: -1px; left: 50%; transform: translateX(-50%); z-index: 5;
       padding: 2.5px 14px; border-radius: 99px;
@@ -284,7 +272,6 @@
       font-size: 9.5px; font-weight: 900; letter-spacing: 0.9px; color: #fef3c7;
     }
 
-    /* Telemetry Row */
     .qc-telemetry {
       position: relative; z-index: 3;
       display: flex; justify-content: space-between; align-items: flex-end;
@@ -298,7 +285,6 @@
     .qc-stats b { color: #fbbf24; }
     .qc-hit { color: #4ade80; }
 
-    /* Bottom Footer: Gauge + Buttons */
     .qc-footer { position: relative; z-index: 3; display: flex; align-items: center; gap: 5px; }
     .qc-gauge { width: 48px; flex-shrink: 0; text-align: center; animation: gaugePulse 2s infinite; }
     .qc-arc {
@@ -348,16 +334,16 @@
       color: #e2e8f0; font-size: 7.5px; font-weight: 800; cursor: pointer;
     }
     /* =====================================================================
-     *  ██████╗  POPUP DESIGN CSS END
+     *  POPUP DESIGN CSS END
      * ===================================================================== */
   </style>
 </head>
 <body>
 
-  <!-- Direct Locked Website -->
-  <iframe id="site-frame" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>
+  <!-- Direct Locked Website (No restrictive sandbox for compatibility) -->
+  <iframe id="site-frame" allowfullscreen></iframe>
 
-  <!-- FULLSCREEN STARTUP BOOT ANIMATION (BADA SIZE) -->
+  <!-- FULLSCREEN STARTUP BOOT ANIMATION -->
   <div id="boot-overlay">
     <div class="boot-card">
       <div class="boot-top">● SECURE BOOT PROTOCOL</div>
@@ -390,280 +376,4 @@
   </div>
 
   <!-- Floating Draggable Icon -->
-  <button id="alpha-net-btn" title="Hold to drag, Tap to open">
-    <img id="btn-logo-img" alt="Logo" />
-  </button>
-
-  <!-- =====================================================================
-   *  ██████╗  POPUP DESIGN HTML START
-   * ===================================================================== -->
-  <div id="qc-panel">
-    <div class="qc-tab-t"></div><div class="qc-tab-b"></div>
-    <div class="qc-tab-l"></div><div class="qc-tab-r"></div>
-
-    <div class="qc-inner">
-      <div class="qc-scanline"></div>
-      <div class="qc-scanline-2"></div>
-      <div class="qc-pt p1"></div><div class="qc-pt p2"></div>
-      <div class="qc-pt p3"></div><div class="qc-pt p4"></div>
-      <div class="rivet r-tl"></div><div class="rivet r-tr"></div>
-      <div class="rivet r-bl"></div><div class="rivet r-br"></div>
-
-      <!-- Draggable Header -->
-      <div class="qc-head" id="qc-drag-handle">
-        <div class="qc-handle-pill">
-          <i class="qc-cyan-dot"></i>
-          <span class="qc-handle-name" id="qc-handle-text">TEAM ALPHA</span>
-        </div>
-        <div class="qc-title-box">
-          <div class="qc-core-title">QUANTUM CORE</div>
-          <div class="qc-mini-bars"><i></i><i></i><i></i></div>
-        </div>
-      </div>
-
-      <!-- Center Core & Rings -->
-      <div class="qc-stage">
-        <div class="qc-led-grid left"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-        <div class="qc-led-grid right"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-
-        <div class="qc-orbit-outer">
-          <div class="qc-radar-sweep"></div>
-          <div class="qc-ring-ticks"></div>
-          <div class="qc-ring-gold"><i class="qc-ring-dot"></i></div>
-          <div class="qc-ring-inner"></div>
-          <div class="qc-ball" id="qc-ball">
-            <div class="qc-ball-inner" id="qc-ball-num">9</div>
-          </div>
-        </div>
-
-        <div class="qc-size-pill" id="qc-size-text">BIG</div>
-      </div>
-
-      <!-- Telemetry Row -->
-      <div class="qc-telemetry">
-        <div class="qc-sys">
-          SYS.OPT // 01
-          <div class="qc-sys-bars"><i></i><i></i><i></i></div>
-        </div>
-        <div class="qc-stats">
-          <div>NODE: <b id="qc-node">0.9714</b></div>
-          <div>P: <b id="qc-prd">10738</b></div>
-          <div class="qc-hit">● STATUS: <span id="qc-status">HIT</span></div>
-        </div>
-      </div>
-
-      <!-- Footer Gauge & Controls -->
-      <div class="qc-footer">
-        <div class="qc-gauge">
-          <div class="qc-arc"><b id="qc-load">100%</b></div>
-          <span>CORE LOAD</span>
-        </div>
-        <button class="qc-btn-reset" id="qc-reset-btn" title="Sync">↻</button>
-        <button class="qc-btn-exec" id="qc-exec-btn">EXECUTE</button>
-        <button class="qc-btn-hide" id="qc-hide-btn">HIDE ⌄</button>
-      </div>
-    </div>
-  </div>
-  <!-- =====================================================================
-   *  ██████╗  POPUP DESIGN HTML END
-   * ===================================================================== -->
-
-  <script>
-    /* =====================================================================
-     *  ██████╗  1. TARGET WEBSITE LINK (YAHAN SE WEBSITE CHANGE HOGI)
-     * ===================================================================== */
-    const TARGET_SITE = "https://www.dmplay20.com/#/register?invitationCode=599831527403";
-
-    /* =====================================================================
-     *  ██████╗  2. POPUP LOGO LINK (FLOATING ICON & BOOT LOGO)
-     * ===================================================================== */
-    const LOGO_URL = "logo.jpg";
-
-    /* =====================================================================
-     *  ██████╗  3. BOOT SCREEN TITLE (ALPHA PANEL 2.0 KO YAHAN SE BADLO)
-     * ===================================================================== */
-    const BOOT_TITLE = "ALPHA PANEL 2.0";
-
-    /* =====================================================================
-     *  ██████╗  4. POPUP TOOL NAME (TEAM ALPHA KO YAHAN SE BADLO)
-     * ===================================================================== */
-    const TOOL_NAME = "TEAM ALPHA";
-
-    /* =====================================================================
-     *  ██████╗  5. AUTO TIME-BASED PERIOD SERIES (17:47 IST = 10738)
-     * ===================================================================== */
-    const BASE_PERIOD = 10738;
-    const BASE_TIME_ISO = "2027-01-01T17:47:00+05:30";
-
-    (function() {
-      document.getElementById("site-frame").src = TARGET_SITE;
-      document.getElementById("btn-logo-img").src = LOGO_URL;
-      document.getElementById("boot-logo-img").src = LOGO_URL;
-      document.getElementById("boot-title").textContent = BOOT_TITLE;
-      document.getElementById("qc-handle-text").textContent = TOOL_NAME;
-
-      // 1. STARTUP BOOT ANIMATION
-      const bootOverlay = document.getElementById("boot-overlay");
-      const bootLog = document.getElementById("boot-log");
-      const progFill = document.getElementById("prog-fill");
-      const progPct = document.getElementById("prog-pct");
-      const progLabel = document.getElementById("prog-label");
-      const stCpu = document.getElementById("st-cpu");
-      const logs = [
-        "> Initializing secure kernel...",
-        "> Loading " + BOOT_TITLE + " modules...",
-        "> Synchronizing encrypted core...",
-        "> Verifying system integrity...",
-        "> Establishing live signal...",
-        "> " + BOOT_TITLE + " // READY"
-      ];
-      let pct = 0, logIdx = 0;
-      const bootTimer = setInterval(() => {
-        pct = Math.min(100, pct + 5);
-        progFill.style.width = pct + "%";
-        progPct.textContent = pct + "%";
-        stCpu.textContent = (40 + Math.floor(Math.random() * 25)) + "%";
-        if (pct >= 10) document.getElementById("sc-1").classList.add("active");
-        if (pct >= 35) { document.getElementById("sc-2").classList.add("active"); progLabel.textContent = "LOADING MODULES"; }
-        if (pct >= 65) { document.getElementById("sc-3").classList.add("active"); progLabel.textContent = "VERIFYING SYSTEM"; }
-        if (pct >= 95) { document.getElementById("sc-4").classList.add("active"); progLabel.textContent = "SYSTEM READY"; }
-        if (logIdx < logs.length && pct >= (logIdx + 1) * 16) {
-          const line = document.createElement("div");
-          line.className = logIdx === logs.length - 1 ? "ok" : "";
-          line.textContent = logs[logIdx++];
-          bootLog.appendChild(line);
-        }
-        if (pct >= 100) {
-          clearInterval(bootTimer);
-          setTimeout(() => bootOverlay.classList.add("done"), 350);
-        }
-      }, 110);
-
-      // 2. QUANTUM CORE LOGIC + 1-MINUTE LOCK
-      const btn = document.getElementById("alpha-net-btn");
-      const panel = document.getElementById("qc-panel");
-      const dragHandle = document.getElementById("qc-drag-handle");
-      const execBtn = document.getElementById("qc-exec-btn");
-      const resetBtn = document.getElementById("qc-reset-btn");
-      const hideBtn = document.getElementById("qc-hide-btn");
-
-      const ball = document.getElementById("qc-ball");
-      const ballNum = document.getElementById("qc-ball-num");
-      const sizeText = document.getElementById("qc-size-text");
-      const prdEl = document.getElementById("qc-prd");
-      const nodeEl = document.getElementById("qc-node");
-      const loadEl = document.getElementById("qc-load");
-      const statusEl = document.getElementById("qc-status");
-
-      const baseMs = new Date(BASE_TIME_ISO).getTime();
-      let lastExecPeriod = null;
-
-      function getCurrentPeriod() {
-        const diffMinutes = Math.floor((Date.now() - baseMs) / 60000);
-        return BASE_PERIOD + diffMinutes;
-      }
-
-      function updateClockAndLock() {
-        const currentPeriod = getCurrentPeriod();
-        prdEl.textContent = currentPeriod;
-        if (Math.random() > 0.55) {
-          nodeEl.textContent = (0.94 + Math.random() * 0.059).toFixed(4);
-        }
-        if (lastExecPeriod === currentPeriod) {
-          const secsLeft = 60 - new Date().getSeconds();
-          execBtn.disabled = true;
-          execBtn.textContent = "WAIT " + secsLeft + "S";
-          statusEl.textContent = "LOCKED";
-        } else {
-          execBtn.disabled = false;
-          execBtn.textContent = "EXECUTE";
-          statusEl.textContent = "HIT";
-        }
-      }
-
-      updateClockAndLock();
-      setInterval(updateClockAndLock, 1000);
-
-      function runCoreExecute() {
-        const currentPeriod = getCurrentPeriod();
-        if (lastExecPeriod === currentPeriod) return;
-        lastExecPeriod = currentPeriod;
-
-        let ticks = 0;
-        const spin = setInterval(() => {
-          ticks++;
-          ballNum.textContent = Math.floor(Math.random() * 10);
-          loadEl.textContent = (55 + Math.floor(Math.random() * 45)) + "%";
-          if (ticks >= 10) {
-            clearInterval(spin);
-            const num = Math.floor(Math.random() * 10);
-            const isBig = num >= 5;
-            ballNum.textContent = num;
-            sizeText.textContent = isBig ? "BIG" : "SMALL";
-            ball.classList.toggle("red-ball", num % 2 === 0);
-            loadEl.textContent = "100%";
-            nodeEl.textContent = (0.95 + Math.random() * 0.049).toFixed(4);
-            updateClockAndLock();
-          }
-        }, 65);
-      }
-
-      execBtn.addEventListener("click", runCoreExecute);
-      resetBtn.addEventListener("click", () => {
-        nodeEl.textContent = (0.95 + Math.random() * 0.049).toFixed(4);
-        updateClockAndLock();
-      });
-
-      function openPanel() {
-        btn.classList.add("hide-icon");
-        panel.classList.add("show");
-        updateClockAndLock();
-      }
-      function hidePanel() {
-        panel.classList.remove("show");
-        btn.classList.remove("hide-icon");
-      }
-      hideBtn.addEventListener("click", hidePanel);
-
-      function makeDraggable(target, handle, onTap) {
-        let isDragging = false, moved = false;
-        let startX = 0, startY = 0, origLeft = 0, origTop = 0;
-
-        handle.addEventListener("pointerdown", (e) => {
-          isDragging = true; moved = false;
-          const rect = target.getBoundingClientRect();
-          target.style.left = rect.left + "px";
-          target.style.top = rect.top + "px";
-          target.style.right = "auto";
-          target.style.bottom = "auto";
-          target.style.transform = "none";
-          startX = e.clientX; startY = e.clientY;
-          origLeft = rect.left; origTop = rect.top;
-          handle.setPointerCapture(e.pointerId);
-        });
-
-        handle.addEventListener("pointermove", (e) => {
-          if (!isDragging) return;
-          const dx = e.clientX - startX;
-          const dy = e.clientY - startY;
-          if (Math.abs(dx) > 4 || Math.abs(dy) > 4) moved = true;
-          const maxX = window.innerWidth - target.offsetWidth - 6;
-          const maxY = window.innerHeight - target.offsetHeight - 6;
-          target.style.left = Math.max(6, Math.min(origLeft + dx, maxX)) + "px";
-          target.style.top = Math.max(6, Math.min(origTop + dy, maxY)) + "px";
-        });
-
-        handle.addEventListener("pointerup", (e) => {
-          if (!isDragging) return;
-          isDragging = false;
-          handle.releasePointerCapture(e.pointerId);
-          if (!moved && typeof onTap === "function") onTap();
-        });
-      }
-
-      makeDraggable(btn, btn, openPanel);
-      makeDraggable(panel, dragHandle);
-    })();
-  </script>
-</body>
-</html>
+  <button id="alpha-net-btn" title="Hold to drag, 
