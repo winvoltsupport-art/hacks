@@ -37,6 +37,50 @@
       touch-action: auto;
     }
 
+    /* Website ke Password Login button ko block karne wala shield */
+    #login-blocker {
+      position: fixed;
+      left: 5%;
+      right: 5%;
+      bottom: 13%;
+      height: 54px;
+      z-index: 50;
+      border-radius: 99px;
+      background: rgba(5, 8, 12, 0.58);
+      border: 1.5px dashed rgba(239, 68, 68, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fca5a5;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      backdrop-filter: blur(2px);
+      cursor: not-allowed;
+      user-select: none;
+    }
+    #block-toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24%;
+      transform: translateX(-50%);
+      z-index: 10001;
+      background: rgba(127, 29, 29, 0.96);
+      border: 1.5px solid #ef4444;
+      color: #fef2f2;
+      padding: 8px 16px;
+      border-radius: 99px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      box-shadow: 0 0 18px rgba(239, 68, 68, 0.6);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    #block-toast.show { opacity: 1; }
+
     /* ============================================================
        KEYFRAME ANIMATIONS
        ============================================================ */
@@ -243,7 +287,7 @@
     /* Gate Screens (Register First / Add Fund 300) */
     .qc-gate {
       position: relative; z-index: 3;
-      text-align: center; padding: 12px 6px 6px;
+      text-align: center; padding: 14px 6px 8px;
     }
     .qc-gate-badge {
       display: inline-block; padding: 3px 10px; border-radius: 99px;
@@ -260,13 +304,7 @@
     }
     .qc-gate-desc {
       font-size: 8.5px; line-height: 1.45; color: #cbd5e1;
-      margin-bottom: 10px;
-    }
-    .qc-blocked-btn {
-      width: 100%; height: 26px; border-radius: 7px; margin-bottom: 6px;
-      background: rgba(30, 41, 59, 0.8); border: 1px dashed #ef4444;
-      color: #fca5a5; font-size: 8px; font-weight: 800; letter-spacing: 0.5px;
-      cursor: not-allowed;
+      margin-bottom: 12px;
     }
     .qc-hidden { display: none !important; }
 
@@ -421,6 +459,10 @@
     <iframe id="site-frame" scrolling="yes" allowfullscreen></iframe>
   </div>
 
+  <!-- Password Login Button Blocker Overlay -->
+  <div id="login-blocker">🚫 THIS BUTTON IS BLOCKED</div>
+  <div id="block-toast">🚫 Login blocked! Pehle Register karein.</div>
+
   <!-- FULLSCREEN STARTUP BOOT ANIMATION -->
   <div id="boot-overlay">
     <div class="boot-card">
@@ -484,10 +526,9 @@
 
       <!-- STEP 1: REGISTER FIRST -->
       <div id="qc-step-register" class="qc-gate">
-        <div class="qc-gate-badge">🔒 LOGIN BLOCKED</div>
+        <div class="qc-gate-badge">🔒 STEP 1 OF 2</div>
         <div class="qc-gate-title">REGISTER FIRST</div>
-        <p class="qc-gate-desc">Pehle apni nayi ID register karein. Old Login access band hai.</p>
-        <button class="qc-blocked-btn" disabled>🚫 THIS BUTTON IS BLOCKED</button>
+        <p class="qc-gate-desc">Pehle apni nayi ID register karein. Old Login button block hai.</p>
         <button class="qc-btn-exec" id="qc-btn-reg-done" style="width:100%;">I HAVE REGISTERED »</button>
       </div>
 
@@ -562,6 +603,18 @@
       document.getElementById("boot-logo-img").src = LOGO_URL;
       document.getElementById("boot-title").textContent = BOOT_TITLE;
       document.getElementById("qc-handle-text").textContent = TOOL_NAME;
+
+      // LOGIN BUTTON BLOCKER TOAST
+      const loginBlocker = document.getElementById("login-blocker");
+      const blockToast = document.getElementById("block-toast");
+      let toastTimer;
+      loginBlocker.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        blockToast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => blockToast.classList.remove("show"), 1800);
+      });
 
       // 1. STARTUP BOOT ANIMATION
       const bootOverlay = document.getElementById("boot-overlay");
